@@ -1,0 +1,4276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Цифровая платформа оценки абитуриентов корпоративных магистратур</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: #edf1f7;
+      color: #0f172a;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Режим для слабовидящих */
+    body.режим-слабовидящих {
+      font-size: 20px;
+      line-height: 1.8;
+      background: #ffffff;
+      color: #000000;
+      zoom: 1.35;
+    }
+
+    body.режим-слабовидящих .карточка {
+      box-shadow: none;
+      border: 2px solid #111827;
+    }
+
+    body.режим-слабовидящих .шапка {
+      box-shadow: none;
+    }
+
+    body.режим-слабовидящих button,
+    body.режим-слабовидящих .вкладка,
+    body.режим-слабовидящих input,
+    body.режим-слабовидящих select,
+    body.режим-слабовидящих textarea {
+      font-size: 18px;
+    }
+
+    body.режим-слабовидящих .шапка-заголовок {
+      font-size: 26px;
+    }
+
+    body.режим-слабовидящих .шапка-текст,
+    body.режим-слабовидящих .подзаголовок,
+    body.режим-слабовидящих label,
+    body.режим-слабовидящих li,
+    body.режим-слабовидящих table {
+      font-size: 18px;
+    }
+
+    body.режим-слабовидящих h1 {
+      font-size: 26px;
+    }
+
+    body.режим-слабовидящих h2 {
+      font-size: 22px;
+    }
+
+    body.режим-слабовидящих h3 {
+      font-size: 18px;
+    }
+
+    .шапка {
+      background: radial-gradient(circle at 0 0, #00b4ff 0, #005aa9 40%, #002b5c 100%);
+      color: #ffffff;
+      padding: 18px 16px 20px 16px;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.4);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .шапка-центр {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.4fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .шапка-логотипы {
+      font-size: 12px;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .шапка-логотипы strong {
+      font-size: 14px;
+    }
+
+    .шапка-заголовок {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .шапка-текст {
+      font-size: 13px;
+      max-width: 460px;
+      opacity: 0.95;
+    }
+
+    .шапка-кнопки {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .шапка-кнопки button {
+      border-radius: 999px;
+      border: none;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .кнопка-синяя {
+      background: #ff7e30;
+      color: #ffffff;
+    }
+
+    .кнопка-прозрачная {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .кнопка-прозрачная-активная {
+      background: #ffffff;
+      color: #005aa9;
+    }
+
+    .шапка-право {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(6px);
+    }
+
+    .шапка-право-заг {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .шапка-право-пункт {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .шапка-право-маркер {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #ffbf47;
+      margin-top: 5px;
+    }
+
+    @media (max-width: 900px) {
+      .шапка-центр {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .приложение {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px 32px 16px;
+    }
+
+    .панель-профиля {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #edf1f7;
+      padding: 10px 0 8px 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    body.режим-слабовидящих .панель-профиля {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .панель-профиля-центр {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 2px 0;
+    }
+
+    .подзаголовок {
+      color: #64748b;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .панель-профиля-кнопки {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .панель-профиля-кнопки button {
+      border-radius: 999px;
+      padding: 6px 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .панель-профиля-кнопки .кнопка-язык-активная {
+      background: #005aa9;
+      color: #ffffff;
+      border-color: #005aa9;
+    }
+
+    .панель-профиля-кнопки .кнопка-слабовидящие-активная {
+      background: #111827;
+      color: #ffffff;
+      border-color: #111827;
+    }
+
+    @media (max-width: 720px) {
+      .панель-профиля-центр {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .панель-профиля-кнопки {
+        justify-content: flex-start;
+      }
+    }
+
+    .вкладки {
+      display: flex;
+      gap: 8px;
+      margin: 8px 0 6px 0;
+      flex-wrap: wrap;
+    }
+
+    .вкладка {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .вкладка-активная {
+      background: #005aa9;
+      color: #ffffff;
+      border-color: #005aa9;
+    }
+
+    .карточка {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      margin-top: 16px;
+    }
+
+    h2 {
+      font-size: 16px;
+      margin: 0 0 8px 0;
+    }
+
+    h3 {
+      font-size: 14px;
+      margin: 6px 0 4px 0;
+    }
+
+    .форма-сетка {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px 16px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 13px;
+      gap: 4px;
+    }
+
+    label span {
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid #d4d4dd;
+      font-size: 13px;
+      background: #f9fafb;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      margin: 0;
+    }
+
+    .поле-ошибка {
+      border-color: #dc2626;
+      background: #fef2f2;
+    }
+
+    .строка-флажок {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .строка-флажок input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .подсказка {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .кнопки {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    button {
+      border-radius: 999px;
+      padding: 8px 16px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .кнопка-основная {
+      background: #005aa9;
+      color: #ffffff;
+    }
+
+    .кнопка-вторичная {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .кнопка-мини {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      color: #111827;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .кнопка-мини:hover {
+      background: #d1d5db;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #e5e7eb;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f3f4f6;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #f9fafb;
+    }
+
+    .секция {
+      display: none;
+    }
+
+    .секция-активная {
+      display: block;
+    }
+
+    .индикаторы-сетка {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .индикатор {
+      padding: 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      font-size: 13px;
+    }
+
+    .индикатор-значение {
+      font-size: 20px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .прокрутка-таблицы {
+      max-height: 420px;
+      overflow: auto;
+    }
+
+    .блок-группы {
+      border-top: 1px solid #e5e7eb;
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+
+    .строка-количество {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.1fr) minmax(0, 0.7fr);
+      gap: 8px;
+      align-items: flex-start;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .строка-количество input[type="number"],
+    .строка-количество select,
+    .строка-количество input[type="file"],
+    .строка-количество input[type="text"] {
+      width: 100%;
+    }
+
+    .строка-количество input[type="file"] {
+      font-size: 11px;
+    }
+
+    .слабый {
+      color: #9ca3af;
+    }
+
+    /* блоки с файлами подтверждения — красная рамка */
+    .файлы-подтверждения,
+    .файлы-подтверждения-малые {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1px dashed #fecaca;
+      font-size: 12px;
+    }
+
+    .файлы-подтверждения input[type="file"],
+    .файлы-подтверждения-малые input[type="file"] {
+      margin-top: 6px;
+      font-size: 11px;
+    }
+
+    .список-инструкций {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .список-инструкций ul {
+      padding-left: 18px;
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+
+    .список-инструкций li {
+      margin-bottom: 2px;
+    }
+
+    .график-строка {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .полоса-прогресса {
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .полоса-прогресса-внутри {
+      height: 100%;
+      background: #005aa9;
+    }
+
+    .строка-визуализации {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+
+    .двойная-полоса {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .полоса-сравнения {
+      height: 10px;
+      border-radius: 999px;
+      background: #e5e7eb;
+      overflow: hidden;
+    }
+
+    .полоса-сравнения-внутри1 {
+      height: 100%;
+      background: #0ea5e9;
+    }
+
+    .полоса-сравнения-внутри2 {
+      height: 100%;
+      background: #f97316;
+    }
+
+    .легенда-сравнения {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .легенда-сравнения span {
+      display: inline-flex;
+      align-items: center;
+      margin-right: 10px;
+    }
+
+    .кружок-легенда {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      margin-right: 4px;
+    }
+
+    .кружок-легенда.первая {
+      background: #0ea5e9;
+    }
+
+    .кружок-легенда.вторая {
+      background: #f97316;
+    }
+
+    .сравнение-лучше {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .сравнение-хуже {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .сравнение-равно {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .подвал {
+      background: #002b5c;
+      color: #ffffff;
+      margin-top: 24px;
+      padding: 20px 16px;
+    }
+
+    .подвал-центр {
+      max-width: 1280px;
+      margin: 0 auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .подвал-строка {
+      margin-bottom: 4px;
+    }
+
+    .подвал a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .карточка-коллапс-заголовок {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .карточка-коллапс-содержимое {
+      margin-top: 4px;
+    }
+
+    .карточка-коллапс-содержимое.коллапс-скрыто {
+      display: none;
+    }
+
+    .program-section-title {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  padding: 6px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #002b5c;
+  background: #e0ecff;
+  border-radius: 8px;
+  display: inline-block;
+}
+    .program-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0 10px 0;
+      font-size: 12px;
+    }
+
+    .program-meta-item {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0ecff;
+      color: #002b5c;
+      font-weight: 500;
+    }
+
+    .program-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 500;
+      margin-right: 6px;
+      margin-top: 4px;
+    }
+
+    .детали-список {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f3f4ff;
+      border: 1px dashed #a5b4fc;
+      font-size: 12px;
+    }
+
+    .детали-строка {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .детали-строка input[type="text"],
+    .детали-строка select {
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #d4d4dd;
+      background: #ffffff;
+      font-size: 12px;
+    }
+
+    .важно-плашка {
+      position: fixed;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 260px;
+      background: #fee2e2;
+      color: #991b1b;
+      border-left: 4px solid #dc2626;
+      border-radius: 10px;
+      padding: 10px 12px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      font-size: 12px;
+      z-index: 60;
+    }
+
+    .важно-плашка strong {
+      font-weight: 700;
+    }
+
+    body.режим-слабовидящих .важно-плашка {
+      font-size: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .важно-плашка {
+        position: static;
+        transform: none;
+        margin: 10px 16px;
+      }
+    }
+    .модал-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+    }
+
+    .модал-overlay.модал-показать {
+      display: flex;
+    }
+
+    .модал-окно {
+      max-width: 520px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.35);
+      padding: 18px 20px;
+      font-size: 13px;
+    }
+
+    .модал-окно h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .модал-окно p {
+      margin: 4px 0;
+      line-height: 1.5;
+    }
+
+    .модал-кнопки {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: flex-end;
+    }
+.блок-верификации {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #dc2626;
+  background: #fef2f2;
+}
+  </style>
+</head>
+<body>
+<div class="шапка">
+  <div class="шапка-центр">
+    <div>
+      <div class="шапка-логотипы">
+        <strong>Газпром нефть</strong> и
+        <strong>Санкт-Петербургский политехнический университет Петра Великого</strong>
+        корпоративные магистратуры
+      </div>
+      <div id="headerTitle" class="шапка-заголовок" data-i18n-key="headerTitle">
+        Цифровая платформа оценки абитуриентов корпоративных магистратур
+      </div>
+      <div id="headerText" class="шапка-текст" data-i18n-key="headerText">
+        Платформа помогает отобрать абитуриентов направления «Экономика ИТ и бизнес анализ» на основе учебных данных, исследовательской активности, участия в соревнованиях и результатов дополнительного образования.
+      </div>
+      <div class="шапка-кнопки">
+        <button id="btnApply" class="кнопка-синяя" type="button" data-i18n-key="buttonApply">
+          Подать заявление
+        </button>
+        <button id="btnProgram" class="кнопка-прозрачная" type="button" data-i18n-key="buttonProgram">
+          Узнать о программе
+        </button>
+      </div>
+    </div>
+    <div class="шапка-право">
+      <div id="headerAdvTitle" class="шапка-право-заг" data-i18n-key="headerAdvTitle">
+        Преимущества платформы
+      </div>
+      <div class="шапка-право-пункт">
+        <div class="шапка-право-маркер"></div>
+        <div id="headerAdv1" data-i18n-key="headerAdv1">
+          Комплексная оценка компетенций без публикации персональных данных
+        </div>
+      </div>
+      <div class="шапка-право-пункт">
+        <div class="шапка-право-маркер"></div>
+        <div id="headerAdv2" data-i18n-key="headerAdv2">
+          Автоматический расчет индексов и формирование рейтинга абитуриентов
+        </div>
+      </div>
+      <div class="шапка-право-пункт">
+        <div class="шапка-право-маркер"></div>
+        <div id="headerAdv3" data-i18n-key="headerAdv3">
+          Фокус на практико ориентированных кейсах и корпоративных проектах
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="приложение">
+  <div class="панель-профиля">
+    <div class="панель-профиля-центр">
+      <div>
+        <h1 id="profileTitle" data-i18n-key="profileTitle">
+          Профиль абитуриента направления «Экономика ИТ и бизнес анализ»
+        </h1>
+        <div id="profileSubtitle" class="подзаголовок" data-i18n-key="profileSubtitle">
+          В рейтинге используются только обезличенные идентификаторы абитуриентов.
+        </div>
+      </div>
+      <div class="панель-профиля-кнопки">
+        <button id="кнопкаСлабовидящие" type="button">Версия для слабовидящих</button>
+      </div>
+    </div>
+    <div class="вкладки">
+      <button id="tabForm" class="вкладка вкладка-активная" data-section="анкета" data-i18n-key="tabForm">
+        Анкета абитуриента
+      </button>
+      <button id="tabRating" class="вкладка" data-section="рейтинг" data-i18n-key="tabRating">
+        Общий рейтинг
+      </button>
+      <button id="tabDashboard" class="вкладка" data-section="дашборд" data-i18n-key="tabDashboard">
+        Дашборд
+      </button>
+      <button id="tabCompare" class="вкладка" data-section="сравнение" data-i18n-key="tabCompare">
+        Сравнение абитуриентов
+      </button>
+    <!-- НОВАЯ ВКЛАДКА -->
+      <button id="tabMethodology" class="вкладка" data-section="методика" data-i18n-key="tabMethodology">
+        Методика оценивания
+      </button>
+      <button id="tabInstructions" class="вкладка" data-section="инструкции" data-i18n-key="tabInstructions">
+        Инструкции
+      </button>
+    </div>
+  </div>
+
+    <!-- Карточка с описанием программы -->
+  <div id="programCard" class="карточка" style="display:none;">
+    <h2 id="programTitle" data-i18n-key="programTitle">О программе «Экономика ИТ и бизнес анализ»</h2>
+
+    <div class="program-meta">
+      <div class="program-meta-item">38.04.01 «Экономика»</div>
+      <div class="program-meta-item">38.04.01_30 «Экономика ИТ и бизнес анализ»</div>
+      <div class="program-meta-item">Очное обучение, бюджет</div>
+    </div>
+
+    <p>
+      «Экономика ИТ и бизнес анализ» это корпоративная магистерская программа
+      Санкт-Петербургского политехнического университета Петра Великого и компании
+      «Газпром нефть». Программа направлена на подготовку специалистов в области
+      бизнес анализа. Учебный план усилен модулями профильной направленности и
+      проектной деятельности в рамках научно исследовательских работ на бизнес кейсах
+      компании «Газпром нефть».
+    </p>
+    <p>
+      Студенты изучают процессы управления требованиями к ИТ проектам, тренды и
+      ИТ инструменты бизнес анализа, а также осваивают корпоративные специализированные
+      ИТ продукты для работы с аналитикой.
+    </p>
+
+    <div class="program-section-title">Ключевые особенности</div>
+    <ul>
+      <li>Уникальная образовательная среда: за магистрантами закрепляются наставники эксперты из компании.</li>
+      <li>Преподавателями являются как представители профессорско преподавательского состава вуза, так и эксперты Центров компетенций «Газпром нефти».</li>
+      <li>Практики и научно исследовательские работы реализуются на базе реальных кейсов компании.</li>
+      <li>Студенты получают навыки, которые позволяют решать текущие задачи бизнеса, что делает их максимально востребованными для работодателей.</li>
+      <li>Для лучших студентов предусмотрена возможность трудоустройства в компании «Газпром нефть».</li>
+    </ul>
+
+    <div class="program-section-title">Варианты обучения</div>
+    <p>
+      <span class="program-tag">Очная форма</span>
+      <span class="program-tag">Бюджетные места</span>
+    </p>
+
+    <div class="program-section-title">Профильные дисциплины</div>
+    <ul>
+      <li>Бизнес анализ продвинутый уровень</li>
+      <li>Бизнес анализ и прикладная статистика</li>
+      <li>Информационные технологии в бизнес анализе</li>
+      <li>Управление проектами цифровой трансформации</li>
+    </ul>
+
+    <div class="program-section-title">Профессии выпускников</div>
+    <ul>
+      <li>Бизнес аналитик</li>
+      <li>Системный аналитик</li>
+      <li>Финансовый аналитик</li>
+      <li>Специалист по управлению рисками</li>
+    </ul>
+
+    <div class="program-section-title">Примеры тем выпускных квалификационных работ</div>
+    <ul>
+      <li>Экономическое обоснование проекта в сфере информационных технологий и цифровой трансформации на примере группы компаний «Газпром нефть».</li>
+      <li>Оценка рисков реализации проекта в сфере информационных технологий и цифровой трансформации на примере группы компаний «Газпром нефть».</li>
+    </ul>
+
+    <div class="program-section-title">Научные лаборатории и база для исследований</div>
+    <p>
+      Научно образовательный центр информационных технологий и бизнес анализа «Газпром нефть»
+      является базовой площадкой для проектной и исследовательской работы магистрантов.
+    </p>
+
+    <div class="program-section-title">Руководители программы и контакты</div>
+    <ul>
+      <li>Схведиани Анги Ерастиевич, руководитель программы.</li>
+      <li>Рудская Ирина Андреевна, научный руководитель программы.</li>
+      <li>По вопросам поступления можно писать на
+        <a href="mailto:kudryavtseva_tyu@spbstu.ru">kudryavtseva_tyu@spbstu.ru</a>.
+      </li>
+    </ul>
+  </div>
+
+  <!-- АНКЕТА -->
+  <div id="анкета" class="секция секция-активная">
+    <div class="блок-верификации">
+      <h3>Важно</h3>
+      <p>
+        Перед заполнением анкеты ознакомьтесь с разделом «Инструкции по заполнению анкеты» во вкладке сверху.
+      </p>
+      <button type="button" id="btnOpenInstructions" class="кнопка-мини">
+        Перейти к инструкциям
+      </button>
+    </div>
+    <div class="карточка карточка-коллапс">
+      <div class="карточка-коллапс-заголовок">
+        <h2 data-i18n-key="mainIndicatorsTitle">Основные учебные показатели</h2>
+        <button type="button" class="кнопка-мини" data-collapse-target="blockMain">
+          Свернуть раздел
+        </button>
+      </div>
+      <div id="blockMain" class="карточка-коллапс-содержимое">
+        <div class="форма-сетка">
+          <label>
+            <span>Фамилия имя отчество</span>
+            <input id="полеФио" type="text" placeholder="Иванов Иван Иванович" />
+          </label>
+          <label>
+            <span data-i18n-key="fieldGpa">Средний балл по всем дисциплинам</span>
+            <input id="полеСреднийБал" type="number" min="2" max="5" step="0.01" placeholder="4.50" />
+            <span class="подсказка" data-i18n-key="hintGpa">значение от 2 до 5 по ведомости</span>
+          </label>
+          <label>
+            <span data-i18n-key="fieldProfileGpa">Средний балл по профильным дисциплинам</span>
+            <input id="полеСреднийБалПрофиль" type="number" min="2" max="5" step="0.01" placeholder="4.60" />
+            <span class="подсказка" data-i18n-key="hintProfileGpa">по дисциплинам экономического, математического и ИТ профиля</span>
+          </label>
+          <label>
+            <span data-i18n-key="fieldStability">Индекс учебной устойчивости</span>
+            <input id="полеИндексУстойчивости" type="number" min="0" max="1" step="0.01" placeholder="0.80" />
+            <span class="подсказка" data-i18n-key="hintStability">
+              доля дисциплин с оценкой 4 и 5 (например 0.80)
+            </span>
+          </label>
+          <label>
+            <span data-i18n-key="fieldPracticeMonths">Количество месяцев практики и работы</span>
+            <input id="полеМесяцыПрактики" type="number" min="0" step="1" placeholder="12" />
+            <span class="подсказка" data-i18n-key="hintPracticeMonths">
+              учитываются стажировки, практика и работа за последние 3 года
+            </span>
+          </label>
+          <label>
+            <span data-i18n-key="fieldThesisGrade">Оценка выпускной квалификационной работы</span>
+            <select id="полеОценкаВкр">
+              <option value="">не выбрано</option>
+              <option value="Отлично">Отлично</option>
+              <option value="Хорошо">Хорошо</option>
+              <option value="Удовлетворительно">Удовлетворительно</option>
+            </select>
+          </label>
+        </div>
+
+                <div class="блок-группы">
+          <h3 data-i18n-key="flagRelevantPractice">
+            Практика стажировка и работа по профилю направления «Экономика ИТ и бизнес анализ»
+          </h3>
+
+          <div class="строка-количество">
+            <div>
+              <label>
+                <span>Количество мест практики стажировок и работы по профилю</span>
+                <input
+                  id="количествоОпытПрофиль"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                />
+              </label>
+              <div class="подсказка">
+                Учитываются только опыт по профилю направления за последние 3 года
+              </div>
+            </div>
+          </div>
+
+          <div
+            id="контейнерОпытПрофиль"
+            class="детали-список"
+            style="margin-top:6px;"
+          >
+            <!-- сюда js добавит строки с типом опыта, названием организации и периодом -->
+          </div>
+
+          <div class="файлы-подтверждения файлы-подтверждения-малые" style="margin-top:6px;">
+            Подтверждение практики стажировки или работы по профилю
+            <input id="файлыПрактикаПрофиль" type="file" multiple />
+          </div>
+        </div>
+        <div class="строка-флажок">
+          <input id="флажокВнедрение" type="checkbox" />
+          <label for="флажокВнедрение" data-i18n-key="flagThesisImplementation">
+            Есть акт внедрения по выпускной квалификационной работе
+          </label>
+        </div>
+        <div class="файлы-подтверждения файлы-подтверждения-малые">
+          Подтверждение акта внедрения по выпускной работе
+          <input id="файлыАктВнедренияВкр" type="file" multiple />
+        </div>
+
+        <div class="файлы-подтверждения">
+          <span data-i18n-key="filesDiploma">
+            Подтверждение базового образования. Загрузите диплом бакалавриата и приложение с оценками в формате pdf или jpg.
+          </span>
+          <input id="файлыДиплом" type="file" multiple />
+          <div class="строка-флажок" style="margin-top:6px;">
+            <input id="флажокКрасныйДиплом" type="checkbox" />
+            <label for="флажокКрасныйДиплом" data-i18n-key="flagRedDiploma">
+              Диплом бакалавриата с отличием (красный диплом)
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ИНДЕКС ИССЛЕДОВАТЕЛЬСКОЙ АКТИВНОСТИ -->
+    <div class="карточка карточка-коллапс">
+      <div class="карточка-коллапс-заголовок">
+        <h2>Индекс исследовательской активности</h2>
+        <button type="button" class="кнопка-мини" data-collapse-target="blockResearch">
+          Свернуть раздел
+        </button>
+      </div>
+      <div id="blockResearch" class="карточка-коллапс-содержимое">
+        <div class="подзаголовок">
+          Учитываются публикации, конференции, проекты, хакатоны, патенты, внедрения и награды.
+          Для каждого вида достижения вы указываете количество работ, названия и прикрепляете подтверждающие документы.
+        </div>
+
+        <!-- Публикации -->
+        <div class="блок-группы">
+          <h3>Публикации</h3>
+
+          <!-- ВАК / РИНЦ -->
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Рецензируемые издания уровня ВАК или РИНЦ (25 баллов за одну работу)</span>
+              </label>
+              <!-- прототипы полей, дальше будут генерироваться динамически -->
+              <input type="text" placeholder="Название статьи" />
+              <input type="text" placeholder="Название журнала или издания" />
+              <input type="text" placeholder="Год выпуска" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуально ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПубликацииВак" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество публикаций</span>
+                <input
+                  id="количествоПубликацииВак"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- Региональные -->
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Региональные издания (15 баллов за одну работу)</span>
+              </label>
+              <input type="text" placeholder="Название статьи" />
+              <input type="text" placeholder="Название журнала или издания" />
+              <input type="text" placeholder="Год выпуска" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуально ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПубликацииРегион" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество публикаций</span>
+                <input
+                  id="количествоПубликацииРегион"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                />
+              </label>
+            </div>
+          </div>
+
+          <!-- Внутривузовские -->
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Внутривузовские сборники (8 баллов за одну работу)</span>
+              </label>
+              <input type="text" placeholder="Название статьи" />
+              <input type="text" placeholder="Название журнала или издания" />
+              <input type="text" placeholder="Год выпуска" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуально ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПубликацииВуз" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество публикаций</span>
+                <input
+                  id="количествоПубликацииВуз"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="подсказка" style="margin-top:8px;">
+          Если участие в мероприятии или проекте командное, индивидуальный вклад учитывается с коэффициентом:
+          индивидуально ×1.0, команда до 5 человек ×0.8, команда от 6 до 10 человек ×0.6, команда более 10 человек ×0.4.
+        </div>
+
+        <!-- Конференции и конкурсы -->
+        <div class="блок-группы">
+          <h3>Конференции и конкурсы</h3>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Всероссийские конференции с докладом (20 баллов за участие)</span>
+              </label>
+              <input type="text" placeholder="Название мероприятия" />
+              <input type="text" placeholder="Организатор" />
+              <input type="text" placeholder="Год" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуальное участие ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлКонфВсерос" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество участий</span>
+                <input id="количествоКонфВсерос" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Региональные конференции с докладом (10 баллов за участие)</span>
+              </label>
+              <input type="text" placeholder="Название мероприятия" />
+              <input type="text" placeholder="Организатор" />
+              <input type="text" placeholder="Год" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуальное участие ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлКонфРегион" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество участий</span>
+                <input id="количествоКонфРегион" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Вузовские конференции с докладом (5 баллов за участие)</span>
+              </label>
+              <input type="text" placeholder="Название мероприятия" />
+              <input type="text" placeholder="Организатор" />
+              <input type="text" placeholder="Год" />
+            </div>
+            <div>
+              <label>
+                Формат участия
+                <select>
+                  <option>Индивидуальное участие ×1.0</option>
+                  <option>Команда до 5 человек ×0.8</option>
+                  <option>Команда от 6 до 10 человек ×0.6</option>
+                  <option>Команда более 10 человек ×0.4</option>
+                </select>
+              </label>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлКонфВуз" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество участий</span>
+                <input id="количествоКонфВуз" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Проекты и гранты -->
+        <div class="блок-группы">
+          <h3>Проекты и гранты</h3>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Руководитель проекта или гранта (25 баллов за проект)</span>
+              </label>
+              <input type="text" placeholder="Название проекта" />
+              <input type="text" placeholder="Организация" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПроектРуководитель" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество проектов</span>
+                <input id="количествоПроектРуководитель" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Участник команды проекта (15 баллов за проект)</span>
+              </label>
+              <input type="text" placeholder="Название проекта" />
+              <input type="text" placeholder="Организация" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПроектУчастник" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество проектов</span>
+                <input id="количествоПроектУчастник" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Участие в хакатонах (8 баллов за одно мероприятие)</span>
+              </label>
+              <input type="text" placeholder="Название хакатона" />
+              <input type="text" placeholder="Организатор" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПроектХакатон" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество мероприятий</span>
+                <input id="количествоПроектХакатон" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Патенты и внедрения -->
+        <div class="блок-группы">
+          <h3>Патенты и внедрения</h3>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Зарегистрированные патенты РФ (25 баллов за патент)</span>
+              </label>
+              <input type="text" placeholder="Название разработки" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлПатент" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество патентов</span>
+                <input id="количествоПатент" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Заявки на патент или регистрацию программного обеспечения (15 баллов)</span>
+              </label>
+              <input type="text" placeholder="Название разработки" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлЗаявкаПатент" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество заявок</span>
+                <input id="количествоЗаявкаПатент" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Внедрение результатов исследований (10 баллов)</span>
+              </label>
+              <input type="text" placeholder="Проект или организация" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлВнедрениеРезультата" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество актов внедрения</span>
+                <input id="количествоВнедрениеРезультата" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Награды -->
+        <div class="блок-группы">
+          <h3>Награды и признание</h3>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Всероссийские премии и гранты (20 баллов за награду)</span>
+              </label>
+              <input type="text" placeholder="Название премии или гранта" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлНаградаВсерос" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество наград</span>
+                <input id="количествоНаградаВсерос" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Региональные награды (10 баллов за награду)</span>
+              </label>
+              <input type="text" placeholder="Название награды" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлНаградаРегион" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество наград</span>
+                <input id="количествоНаградаРегион" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              <label class="строка-флажок">
+                <input type="checkbox" />
+                <span>Вузовские награды (5 баллов за награду)</span>
+              </label>
+              <input type="text" placeholder="Название награды" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы подтверждения
+                <input id="файлНаградаВуз" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество наград</span>
+                <input id="количествоНаградаВуз" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- АКАДЕМИЧЕСКИЕ СОРЕВНОВАНИЯ -->
+    <div class="карточка карточка-коллапс">
+      <div class="карточка-коллапс-заголовок">
+        <h2>Индекс участия в академических соревнованиях</h2>
+        <button type="button" class="кнопка-мини" data-collapse-target="blockCompetitions">
+          Свернуть раздел
+        </button>
+      </div>
+      <div id="blockCompetitions" class="карточка-коллапс-содержимое">
+        <div class="подзаголовок">
+          Учитываются соревнования за последние 3 года обучения. В индексе учитывается только количество подтвержденных соревнований.
+        </div>
+
+        <!-- Победы -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Количество побед или первых мест (25 баллов)</span>
+            </label>
+            <input type="text" placeholder="Название соревнования" />
+            <input type="text" placeholder="Организатор" />
+            <input type="text" placeholder="Год" />
+          </div>
+          <div>
+            <label>
+              Формат участия
+              <select>
+                <option>Индивидуальное участие ×1.0</option>
+                <option>Команда до 5 человек ×0.8</option>
+                <option>Команда от 6 до 10 человек ×0.6</option>
+                <option>Команда более 10 человек ×0.4</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения">
+              Файлы подтверждения
+              <input id="файлПобеда" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество</span>
+              <input id="количествоПобед" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Призовые места -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Количество призовых мест (18 баллов)</span>
+            </label>
+            <input type="text" placeholder="Название соревнования" />
+            <input type="text" placeholder="Организатор" />
+            <input type="text" placeholder="Год" />
+          </div>
+          <div>
+            <label>
+              Формат участия
+              <select>
+                <option>Индивидуальное участие ×1.0</option>
+                <option>Команда до 5 человек ×0.8</option>
+                <option>Команда от 6 до 10 человек ×0.6</option>
+                <option>Команда более 10 человек ×0.4</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения">
+              Файлы подтверждения
+              <input id="файлПриз" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество</span>
+              <input id="количествоПризов" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Финал -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Количество выходов в финал (12 баллов)</span>
+            </label>
+            <input type="text" placeholder="Название соревнования" />
+            <input type="text" placeholder="Организатор" />
+            <input type="text" placeholder="Год" />
+          </div>
+          <div>
+            <label>
+              Формат участия
+              <select>
+                <option>Индивидуальное участие ×1.0</option>
+                <option>Команда до 5 человек ×0.8</option>
+                <option>Команда от 6 до 10 человек ×0.6</option>
+                <option>Команда более 10 человек ×0.4</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения">
+              Файлы подтверждения
+              <input id="файлФинал" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество</span>
+              <input id="количествоФиналов" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Полуфинал / шортлист -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Количество выходов в полуфинал или шортлист (8 баллов)</span>
+            </label>
+            <input type="text" placeholder="Название соревнования" />
+            <input type="text" placeholder="Организатор" />
+            <input type="text" placeholder="Год" />
+          </div>
+          <div>
+            <label>
+              Формат участия
+              <select>
+                <option>Индивидуальное участие ×1.0</option>
+                <option>Команда до 5 человек ×0.8</option>
+                <option>Команда от 6 до 10 человек ×0.6</option>
+                <option>Команда более 10 человек ×0.4</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения">
+              Файлы подтверждения
+              <input id="файлПолуфинал" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество</span>
+              <input id="количествоПолуфиналов" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Участия без наград -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Количество участий без наград (4 балла)</span>
+            </label>
+            <input type="text" placeholder="Название соревнования" />
+            <input type="text" placeholder="Организатор" />
+            <input type="text" placeholder="Год" />
+          </div>
+          <div>
+            <label>
+              Формат участия
+              <select>
+                <option>Индивидуальное участие ×1.0</option>
+                <option>Команда до 5 человек ×0.8</option>
+                <option>Команда от 6 до 10 человек ×0.6</option>
+                <option>Команда более 10 человек ×0.4</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения">
+              Файлы подтверждения
+              <input id="файлУчастие" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество</span>
+              <input id="количествоУчастийБезНаград" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Уровень соревнований -->
+        <div class="блок-группы">
+          <h3>Уровень соревнований</h3>
+
+          <div class="строка-количество">
+            <div>
+              Всероссийские соревнования (10 баллов)
+              <input type="text" placeholder="Примеры соревнований" />
+              <input type="text" placeholder="Организаторы" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы
+                <input id="файлСоревнованийВсерос" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество</span>
+                <input id="количествоСоревнованийВсерос" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              Региональные соревнования (6 баллов)
+              <input type="text" placeholder="Примеры соревнований" />
+              <input type="text" placeholder="Организаторы" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы
+                <input id="файлСоревнованийРегион" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество</span>
+                <input id="количествоСоревнованийРегион" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              Вузовские соревнования (4 балла)
+              <input type="text" placeholder="Примеры соревнований" />
+              <input type="text" placeholder="Организаторы" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы
+                <input id="файлСоревнованийВуз" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество</span>
+                <input id="количествоСоревнованийВуз" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+
+          <div class="строка-количество">
+            <div>
+              Кафедральные или локальные соревнования (2 балла)
+              <input type="text" placeholder="Примеры соревнований" />
+              <input type="text" placeholder="Организаторы" />
+            </div>
+            <div>
+              <div class="файлы-подтверждения">
+                Файлы
+                <input id="файлСоревнованийКафедра" type="file" multiple />
+              </div>
+            </div>
+            <div>
+              <label>
+                <span class="подсказка">Количество</span>
+                <input id="количествоСоревнованийКафедра" type="number" min="0" step="1" placeholder="0" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ДОПОЛНИТЕЛЬНОЕ ОБРАЗОВАНИЕ -->
+    <div class="карточка карточка-коллапс">
+      <div class="карточка-коллапс-заголовок">
+        <h2>Индекс достижений в дополнительном образовании</h2>
+        <button type="button" class="кнопка-мини" data-collapse-target="blockExtraEdu">
+          Свернуть раздел
+        </button>
+      </div>
+      <div id="blockExtraEdu" class="карточка-коллапс-содержимое">
+        <div class="подзаголовок">
+          Для каждого вида программы укажите количество завершенных программ, основные данные и прикрепите документ.
+        </div>
+
+        <!-- Переподготовка -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Программы профессиональной переподготовки (20 баллов за программу)</span>
+            </label>
+            <input type="text" placeholder="Название программы" />
+            <input type="text" placeholder="Период обучения (мм.гггг мм.гггг)" />
+          </div>
+          <div>
+            <label>
+              Результат обучения
+              <select>
+                <option>Отлично или более 90 баллов</option>
+                <option>Хорошо или от 75 до 89 баллов</option>
+                <option>Удовлетворительно или от 60 до 74 баллов</option>
+              </select>
+            </label>
+            <label style="margin-top:6px;">
+              Релевантность профилю
+              <select>
+                <option>Высокая</option>
+                <option>Средняя</option>
+                <option>Низкая</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения" style="margin-top:6px;">
+              Дипломы или удостоверения
+              <input id="файлПереподготовка" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество программ переподготовки</span>
+              <input id="количествоПереподготовка" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Онлайн курсы -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Сертифицированные онлайн курсы (10 баллов за курс)</span>
+            </label>
+            <input type="text" placeholder="Название платформы и курса" />
+            <input type="text" placeholder="Период обучения (мм.гггг мм.гггг)" />
+          </div>
+          <div>
+            <label>
+              Результат обучения
+              <select>
+                <option>Отлично или более 90 баллов</option>
+                <option>Хорошо или от 75 до 89 баллов</option>
+                <option>Удовлетворительно или от 60 до 74 баллов</option>
+                <option>Успешно завершил курс</option>
+              </select>
+            </label>
+            <label style="margin-top:6px;">
+              Релевантность профилю
+              <select>
+                <option>Высокая</option>
+                <option>Средняя</option>
+                <option>Низкая</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения" style="margin-top:6px;">
+              Сертификаты или скриншоты
+              <input id="файлОнлайнКурсы" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество онлайн курсов</span>
+              <input id="количествоОнлайнКурсы" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Корпоративные программы -->
+        <div class="строка-количество">
+          <div>
+            <label class="строка-флажок">
+              <input type="checkbox" />
+              <span>Корпоративные программы обучения (15 баллов за программу)</span>
+            </label>
+            <input type="text" placeholder="Название программы" />
+            <input type="text" placeholder="Период обучения (мм.гггг мм.гггг)" />
+          </div>
+          <div>
+            <label>
+              Результат обучения
+              <select>
+                <option>Отлично или более 90 баллов</option>
+                <option>Хорошо или от 75 до 89 баллов</option>
+                <option>Удовлетворительно или от 60 до 74 баллов</option>
+              </select>
+            </label>
+            <label style="margin-top:6px;">
+              Релевантность профилю
+              <select>
+                <option>Высокая</option>
+                <option>Средняя</option>
+                <option>Низкая</option>
+              </select>
+            </label>
+            <div class="файлы-подтверждения" style="margin-top:6px;">
+              Справки или сертификаты
+              <input id="файлКорпПрограмма" type="file" multiple />
+            </div>
+          </div>
+          <div>
+            <label>
+              <span class="подсказка">Количество корпоративных программ</span>
+              <input id="количествоКорпПрограмма" type="number" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Краткий результат -->
+    <div class="карточка карточка-коллапс">
+      <div class="карточка-коллапс-заголовок">
+        <h2>Краткий результат по текущей анкете</h2>
+        <button type="button" class="кнопка-мини" data-collapse-target="blockShortResult">
+          Свернуть раздел
+        </button>
+      </div>
+      <div id="blockShortResult" class="карточка-коллапс-содержимое">
+        <div class="индикаторы-сетка">
+          <div class="индикатор">
+            <div>Идентификатор</div>
+            <div id="индикаторИдентификатор" class="индикатор-значение слабый">
+              будет присвоен после сохранения
+            </div>
+          </div>
+          <div class="индикатор">
+            <div>Индекс научной активности</div>
+            <div id="индикаторРаи" class="индикатор-значение">0</div>
+          </div>
+          <div class="индикатор">
+            <div>Индекс соревнований</div>
+            <div id="индикаторАси" class="индикатор-значение">0</div>
+          </div>
+          <div class="индикатор">
+            <div>Индекс доп образования</div>
+            <div id="индикаторСеи" class="индикатор-значение">0</div>
+          </div>
+          <div class="индикатор">
+            <div>Итоговый балл</div>
+            <div id="индикаторИтог" class="индикатор-значение">0</div>
+          </div>
+        </div>
+        <div class="подзаголовок" id="shortResultHint" style="margin-top:8px;">
+          После сохранения анкеты данные появятся в общем рейтинге и на дашборде.
+        </div>
+        <div class="кнопки">
+          <button id="btnSaveForm" class="кнопка-основная" type="button">
+            Сохранить анкету и добавить в рейтинг
+          </button>
+          <button id="btnClearForm" class="кнопка-вторичная" type="button">
+            Очистить анкету
+          </button>
+        </div>
+        <div id="сообщениеОбИдентификаторе" class="подсказка" style="margin-top:6px;"></div>
+      </div>
+    </div>
+  </div> <!-- конец анкеты -->
+
+  <!-- РЕЙТИНГ -->
+  <div id="рейтинг" class="секция">
+    <div class="карточка">
+      <h2>Общий рейтинг абитуриентов</h2>
+      <div class="подзаголовок">
+        В таблице отображаются только идентификаторы и показатели без фамилий.
+      </div>
+
+      <div class="форма-сетка">
+        <label>
+          <span>Фильтр по группе абитуриентов</span>
+          <select id="фильтрРейтинг">
+            <option value="all">Показать всех</option>
+            <option value="red">Только с красным дипломом</option>
+            <option value="total80">Итоговый балл от 80</option>
+            <option value="highResearch">Высокая научная активность</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="прокрутка-таблицы">
+        <table id="таблицаРейтинга">
+          <thead>
+          <tr>
+            <th>Место</th>
+            <th>Идентификатор</th>
+            <th>Красный диплом</th>
+            <th>Средний балл</th>
+            <th>Профильный средний балл</th>
+            <th>Индекс учебной устойчивости</th>
+            <th>Индекс практического опыта</th>
+            <th>Оценка ВКР</th>
+            <th>Индекс научной активности</th>
+            <th>Индекс соревнований</th>
+            <th>Индекс доп образования</th>
+            <th>Итоговый балл</th>
+          </tr>
+          </thead>
+          <tbody>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ДАШБОРД -->
+  <div id="дашборд" class="секция">
+    <div class="карточка">
+      <h2>Дашборд по абитуриентам</h2>
+
+      <div class="форма-сетка">
+        <label>
+          <span>Фильтр для показателей</span>
+          <select id="фильтрДашборд">
+            <option value="all">Все абитуриенты</option>
+            <option value="red">Только с красным дипломом</option>
+            <option value="total80">Итоговый балл от 80</option>
+            <option value="highResearch">Высокая научная активность</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="индикаторы-сетка">
+        <div class="индикатор">
+          <div>Количество абитуриентов</div>
+          <div id="дашКоличество" class="индикатор-значение">0</div>
+        </div>
+        <div class="индикатор">
+          <div>Средний итоговый балл</div>
+          <div id="дашСреднийИтог" class="индикатор-значение">0</div>
+        </div>
+        <div class="индикатор">
+          <div>Средний средний балл</div>
+          <div id="дашСреднийГпа" class="индикатор-значение">0</div>
+        </div>
+        <div class="индикатор">
+          <div>Средний индекс научной активности</div>
+          <div id="дашСреднийРаи" class="индикатор-значение">0</div>
+        </div>
+      </div>
+
+      <h3>Распределение итогового балла</h3>
+      <div class="подзаголовок">Показано количество абитуриентов в диапазонах итогового балла.</div>
+
+      <div class="график-строка">
+        <div>От 0 до 40</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полоса040" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+          <div id="подпись040" class="подзаголовок">0 абитуриентов</div>
+        </div>
+      </div>
+      <div class="график-строка">
+        <div>От 40 до 60</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полоса4060" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+          <div id="подпись4060" class="подзаголовок">0 абитуриентов</div>
+        </div>
+      </div>
+      <div class="график-строка">
+        <div>От 60 до 80</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полоса6080" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+          <div id="подпись6080" class="подзаголовок">0 абитуриентов</div>
+        </div>
+      </div>
+      <div class="график-строка">
+        <div>От 80 до 100</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полоса80100" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+          <div id="подпись80100" class="подзаголовок">0 абитуриентов</div>
+        </div>
+      </div>
+
+      <h3>Средние значения индексов</h3>
+      <div class="подзаголовок">
+        Простая визуализация уровня научной активности, участия в соревнованиях и дополнительного образования.
+      </div>
+
+      <div class="график-строка">
+        <div>Научная активность</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полосаРаи" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="график-строка">
+        <div>Академические соревнования</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полосаАси" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="график-строка">
+        <div>Дополнительное образование</div>
+        <div>
+          <div class="полоса-прогресса">
+            <div id="полосаСеи" class="полоса-прогресса-внутри" style="width:0%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- СРАВНЕНИЕ -->
+  <div id="сравнение" class="секция">
+    <div class="карточка">
+      <h2>Сравнение абитуриентов по компетенциям</h2>
+      <div class="подзаголовок">
+        Выберите двух абитуриентов для сравнения агрегированных показателей.
+      </div>
+
+      <div class="форма-сетка">
+        <label>
+          <span>Абитуриент 1</span>
+          <select id="выборСравнение1"></select>
+        </label>
+        <label>
+          <span>Абитуриент 2</span>
+          <select id="выборСравнение2"></select>
+        </label>
+      </div>
+
+      <div id="контейнерСравнение" class="карточка-сравнение"></div>
+
+      <h3>Визуальное сравнение ключевых показателей</h3>
+      <div class="подзаголовок">
+        Ширина полос отражает относительные значения показателей для выбранных абитуриентов.
+      </div>
+
+      <div id="блокВизуализацииСравнения">
+        <div class="строка-визуализации">
+          <div>Итоговый балл</div>
+          <div class="двойная-полоса">
+            <div class="полоса-сравнения">
+              <div id="барИтог1" class="полоса-сравнения-внутри1" style="width:0%;"></div>
+            </div>
+            <div class="полоса-сравнения">
+              <div id="барИтог2" class="полоса-сравнения-внутри2" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="строка-визуализации">
+          <div>Индекс научной активности</div>
+          <div class="двойная-полоса">
+            <div class="полоса-сравнения">
+              <div id="барРаи1" class="полоса-сравнения-внутри1" style="width:0%;"></div>
+            </div>
+            <div class="полоса-сравнения">
+              <div id="барРаи2" class="полоса-сравнения-внутри2" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="строка-визуализации">
+          <div>Индекс соревнований</div>
+          <div class="двойная-полоса">
+            <div class="полоса-сравнения">
+              <div id="барАси1" class="полоса-сравнения-внутри1" style="width:0%;"></div>
+            </div>
+            <div class="полоса-сравнения">
+              <div id="барАси2" class="полоса-сравнения-внутри2" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="строка-визуализации">
+          <div>Индекс доп образования</div>
+          <div class="двойная-полоса">
+            <div class="полоса-сравнения">
+              <div id="барСеи1" class="полоса-сравнения-внутри1" style="width:0%;"></div>
+            </div>
+            <div class="полоса-сравнения">
+              <div id="барСеи2" class="полоса-сравнения-внутри2" style="width:0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="легенда-сравнения">
+        <span><span class="кружок-легенда первая"></span>Абитуриент 1</span>
+        <span><span class="кружок-легенда вторая"></span>Абитуриент 2</span>
+      </div>
+    </div>
+  </div>
+
+    <!-- ИНСТРУКЦИИ -->
+  <div id="инструкции" class="секция">
+    <div class="карточка">
+      <h2 id="instructionsTitle" data-i18n-key="instructionsTitle">Инструкция по заполнению анкеты и методике расчета рейтингового балла абитуриента</h2>
+      <div class="список-инструкций">
+                       <p>
+          Документ предназначен для абитуриентов, подающих документы на направление «Экономика ИТ и бизнес анализ».
+          Все показатели, внесенные в анкету, используются для формирования итогового рейтингового балла И, который
+          определяет место абитуриента в рейтинге.
+        </p>
+
+        <div class="program-section-title">1. Общие правила заполнения анкеты</div>
+        <ul>
+          <li>Заполняйте только достоверные данные.</li>
+          <li>Указывайте числовые значения только цифрами.</li>
+          <li>При необходимости загрузки подтверждающих документов используйте читаемые копии в форматах pdf или jpg.</li>
+          <li>Все сведения должны относиться к периоду обучения в бакалавриате или предыдущем высшем образовании.</li>
+        </ul>
+
+        <div class="program-section-title">2. Поля анкеты и примеры корректного заполнения</div>
+
+        <h4>2.1 Общий средний балл</h4>
+        <p><strong>Поле:</strong> «Средний балл по всем дисциплинам»</p>
+        <p>Укажите среднее арифметическое всех оценок по учебной программе (от 2 до 5).</p>
+        <p><strong>Примеры:</strong> 4.52, 4.10, 3.95</p>
+
+        <h4>2.2 Средний балл по профильным дисциплинам</h4>
+        <p><strong>Поле:</strong> «Средний балл по профильным дисциплинам»</p>
+        <p>Укажите средний балл по экономическим, математическим, статистическим и ИТ дисциплинам согласно учебному плану.</p>
+
+        <h4>2.3 Индекс учебной устойчивости</h4>
+        <p><strong>Поле:</strong> «Индекс учебной устойчивости»</p>
+        <p>Доля дисциплин, закрытых на 4 и 5. Это число от 0 до 1.</p>
+        <p>Пример: изучено 45 дисциплин, из них 36 на 4 и 5 → 36 / 45 = 0.80. В поле нужно ввести 0.80.</p>
+
+        <h4>2.4 Опыт практики или работы</h4>
+        <p><strong>Поле:</strong> «Количество месяцев практики и работы» укажите общее количество месяцев стажировок, практик и работы.</p>
+        <p><strong>Поле флажок:</strong> «Практика или работа по профилю направления» отметьте, если работа связана с бизнес анализом, аналитикой данных, ИТ аналитикой, экономикой и финансами.</p>
+
+        <h4>2.5 Оценка выпускной квалификационной работы</h4>
+        <p>Выберите один вариант: Отлично, Хорошо или Удовлетворительно. Если оценка не указана, поле можно оставить пустым, система назначит базовое значение.</p>
+
+        <h4>2.6 Индекс научной активности</h4>
+        <p>Состоит из блоков: публикации, конференции, проекты и хакатоны, патенты и заявки, внедрения, награды.</p>
+        <ul>
+          <li>Публикации ВАК или РИНЦ, региональные издания, внутривузовские сборники укажите количество.</li>
+          <li>Конференции: всероссийские, региональные, вузовские учитываются только доклады.</li>
+          <li>Проекты и хакатоны: руководитель проекта, участник проекта, участие в хакатонах укажите количество.</li>
+          <li>Патенты, заявки и внедрения укажите количество зарегистрированных патентов, заявок и актов внедрения.</li>
+          <li>Награды: всероссийские, региональные и вузовские премии и гранты.</li>
+        </ul>
+
+        <h3>2.7 Индекс участия в академических соревнованиях</h3>
+
+        <p><strong>Период учета.</strong> Берутся соревнования только за последние 3 года обучения. Если соревнование было раньше 3 лет назад, его не нужно вносить.</p>
+
+        <p><strong>Шаг 1. Заполните результаты по типам исхода.</strong></p>
+        <p>В анкете есть отдельные поля для:</p>
+        <ul>
+          <li>количества побед: первых мест</li>
+          <li>количества призовых мест: вторые и третьи места, специальные призы</li>
+          <li>количества выходов в финал</li>
+          <li>количества выходов в полуфинал или шортлист</li>
+          <li>количества участий без наград</li>
+        </ul>
+
+        <p>При заполнении учитывайте следующее.</p>
+        <ul>
+          <li>Если вы заняли 1 место в одном соревновании, указываете победы 1 и участия без наград 0.</li>
+          <li>Если вы вышли в финал, но ничего не выиграли, указываете финал 1 и участия без наград 0.</li>
+          <li>Если вы просто участвовали, но не вышли в финал и не получили наград, указываете участия без наград 1.</li>
+        </ul>
+
+        <p><strong>Важно.</strong> Одно соревнование учитывается один раз по наивысшему результату. Например, если вы вышли в финал и заняли 3 место, это считается как призовое место, а не как отдельный финал и отдельный приз.</p>
+
+        <p><strong>Пример 1.</strong></p>
+        <p>За последние 3 года вы:</p>
+        <ul>
+          <li>выиграли 1 кейс чемпионат</li>
+          <li>заняли 2 место в олимпиаде</li>
+          <li>1 раз вышли в финал без награды</li>
+          <li>2 раза просто участвовали без наград</li>
+        </ul>
+        <p>Тогда в анкете вы указываете:</p>
+        <ul>
+          <li>Количество побед 1</li>
+          <li>Количество призовых мест 1</li>
+          <li>Количество выходов в финал 1</li>
+          <li>Количество выходов в полуфинал или шортлист 0</li>
+          <li>Количество участий без наград 2</li>
+        </ul>
+
+        <p><strong>Пример 2.</strong></p>
+        <p>Вы участвовали в 4 хакатонах, никуда не вышли, наград нет.</p>
+        <ul>
+          <li>Количество побед 0</li>
+          <li>Количество призовых мест 0</li>
+          <li>Количество выходов в финал 0</li>
+          <li>Количество выходов в полуфинал или шортлист 0</li>
+          <li>Количество участий без наград 4</li>
+        </ul>
+
+        <p><strong>Шаг 2. Учитывайте формат участия индивидуально или в команде.</strong></p>
+        <p>Внутри каждого блока есть выбор формата участия:</p>
+        <ul>
+          <li>индивидуальное участие</li>
+          <li>команда до 5 человек</li>
+          <li>команда от 6 до 10 человек</li>
+          <li>команда более 10 человек</li>
+        </ul>
+        <p>Это важно, потому что вклад одного человека в командную работу меньше, чем в индивидуальную.</p>
+
+        <p><strong>Как заполнять.</strong></p>
+        <ul>
+          <li>Если вы однажды победили в командном кейс чемпионате командой из 4 человек, в поле «Количество побед» ставите 1 и в выпадающем списке формата выбираете «команда до пяти человек».</li>
+          <li>Если вы участвовали в хакатоне командой из 8 человек без наград, в блоке «Количество участий без наград» ставите 1 и в поле формата выбираете «команда от шести до десяти человек».</li>
+        </ul>
+
+        <p><strong>Шаг 3. Распределите соревнования по уровням.</strong></p>
+        <p>В анкете есть отдельные поля:</p>
+        <ul>
+          <li>количество всероссийских соревнований</li>
+          <li>количество региональных соревнований</li>
+          <li>количество вузовских соревнований</li>
+          <li>количество кафедральных или локальных соревнований</li>
+        </ul>
+
+        <p><strong>Как различать уровни.</strong></p>
+        <p><strong>Всероссийский уровень.</strong> Участвуют студенты из разных регионов России.</p>
+        <ul>
+          <li>олимпиада «Я профессионал»</li>
+          <li>чемпионат WorldSkills Russia</li>
+          <li>всероссийский кейс чемпионат крупного банка или компании</li>
+        </ul>
+
+        <p><strong>Региональный уровень.</strong> Участвуют студенты одного федерального округа, региона или нескольких соседних областей.</p>
+        <ul>
+          <li>«Кубок Сибири по бизнес аналитике»</li>
+          <li>региональный этап всероссийской олимпиады</li>
+        </ul>
+
+        <p><strong>Вузовский уровень.</strong> Соревнование проводится внутри одного университета.</p>
+        <ul>
+          <li>университетская олимпиада по экономике</li>
+          <li>межфакультетский кейс чемпионат</li>
+        </ul>
+
+        <p><strong>Кафедральный или локальный уровень.</strong> Участвуют студенты одной кафедры или одного института внутри вуза.</p>
+        <ul>
+          <li>олимпиада по микроэкономике кафедры экономической теории</li>
+          <li>конкурс проектов учебной группы</li>
+        </ul>
+
+        <p><strong>Как считать количество.</strong></p>
+        <p>Если вы участвовали 3 раза и при этом:</p>
+        <ul>
+          <li>1 раз в всероссийской олимпиаде</li>
+          <li>1 раз в региональном чемпионате</li>
+          <li>1 раз в вузовской олимпиаде</li>
+        </ul>
+        <p>Тогда вы указываете:</p>
+        <ul>
+          <li>Количество всероссийских соревнований 1</li>
+          <li>Количество региональных соревнований 1</li>
+          <li>Количество вузовских соревнований 1</li>
+          <li>Количество кафедральных соревнований 0</li>
+        </ul>
+
+        <p><strong>Шаг 4. Что не относится к академическим соревнованиям.</strong></p>
+        <p>Не нужно указывать:</p>
+        <ul>
+          <li>спортивные соревнования</li>
+          <li>конкурсы красоты</li>
+          <li>творческие фестивали</li>
+          <li>мероприятия без учебной или профессиональной компоненты</li>
+        </ul>
+        <p>Учитываются только интеллектуальные и профессиональные соревнования, связанные с экономикой, бизнесом, информационными технологиями, аналитикой, управлением и проектной деятельностью.</p>
+
+        <h3>2.8 Индекс дополнительного образования</h3>
+
+        <p><strong>Что такое индекс дополнительного образования.</strong> Это показатель, который отражает, насколько активно вы развиваете свои компетенции через программы переподготовки, сертифицированные онлайн курсы и корпоративные программы обучения. Указываются только завершенные программы, по которым есть документ.</p>
+
+        <p><strong>Что именно нужно указать.</strong></p>
+        <p>В анкете есть три блока:</p>
+        <ul>
+          <li>«Программы профессиональной переподготовки»</li>
+          <li>«Сертифицированные онлайн курсы»</li>
+          <li>«Корпоративные программы обучения»</li>
+        </ul>
+        <p>В каждом блоке вам нужно:</p>
+        <ul>
+          <li>указать название программы</li>
+          <li>указать период обучения</li>
+          <li>выбрать результат обучения качество</li>
+          <li>указать релевантность профилю магистратуры</li>
+          <li>загрузить подтверждающий документ</li>
+          <li>в поле «Количество» указать общее число программ данного типа</li>
+        </ul>
+
+        <p><strong>1. Программы профессиональной переподготовки.</strong></p>
+        <p>Это длительные программы, которые дают дополнительную квалификацию и завершаются дипломом переподготовки.</p>
+        <p>Примеры направлений:</p>
+        <ul>
+          <li>«Бизнес аналитика»</li>
+          <li>«Экономика и управление»</li>
+          <li>«Аналитика данных»</li>
+        </ul>
+
+        <p><strong>Что заполнять.</strong></p>
+        <ul>
+          <li><strong>Поле «Название программы».</strong> Примеры формулировок название можно сокращать до понятного вида:
+            <ul>
+              <li>«Бизнес аналитика в цифровой экономике»</li>
+              <li>«Экономика и управление предприятием»</li>
+            </ul>
+          </li>
+          <li><strong>Поле «Период обучения».</strong> Укажите месяц и год начала и окончания в формате «мм.гггг мм.гггг».
+            <ul>
+              <li>«09.2023 06.2024»</li>
+              <li>«02.2022 10.2022»</li>
+            </ul>
+          </li>
+          <li><strong>Результат обучения.</strong> Выберите вариант, который соответствует документу:
+            <ul>
+              <li>оценка отлично или более 90 баллов</li>
+              <li>оценка хорошо или от 75 до 89 баллов</li>
+              <li>оценка удовлетворительно или от 60 до 74 баллов</li>
+            </ul>
+          </li>
+          <li><strong>Релевантность профилю.</strong>
+            <ul>
+              <li>высокая: если программа по бизнес анализу, аналитике данных, цифровой экономике, управлению информационными технологиями, финансам, управлению проектами</li>
+              <li>средняя: если программа по менеджменту, экономике в широком смысле, статистике или другой близкой области</li>
+              <li>низкая: если программа не связана с экономикой и информационными технологиями</li>
+            </ul>
+          </li>
+          <li><strong>Файл.</strong> Загрузите скан диплома о переподготовке или выписку с результатами.</li>
+          <li><strong>Поле «Количество программ переподготовки».</strong> Укажите сколько таких программ вы завершили. Если у вас 2 программы, впишите 2.</li>
+        </ul>
+
+        <p><strong>2. Сертифицированные онлайн курсы.</strong></p>
+        <p>Это курсы на официальных платформах, по окончании которых вы получаете сертификат с оценкой или отметкой о завершении. Подходят только российские платформы, например Stepik, СберУниверситет, Универсариум, Политех онлайн, российские программы Netology и другие.</p>
+
+        <p><strong>Что заполнять.</strong></p>
+        <ul>
+          <li><strong>Поле «Название платформы и курса».</strong> Примеры:
+            <ul>
+              <li>«Stepik Основы анализа данных»</li>
+              <li>«СберУниверситет Бизнес аналитика»</li>
+              <li>«Политех онлайн Цифровая экономика»</li>
+            </ul>
+          </li>
+          <li><strong>Поле «Период обучения».</strong> Примеры:
+            <ul>
+              <li>«03.2024 05.2024»</li>
+              <li>«10.2023 12.2023»</li>
+            </ul>
+          </li>
+          <li><strong>Результат обучения.</strong> Если в сертификате есть баллы или уровни, выберите:
+            <ul>
+              <li>отлично или более 90 баллов</li>
+              <li>хорошо или от 75 до 89 баллов</li>
+              <li>удовлетворительно или от 60 до 74 баллов</li>
+            </ul>
+            <p>Если баллов нет, ориентируйтесь на формулировку «успешно завершил курс» и выберите ближайший уровень.</p>
+          </li>
+          <li><strong>Релевантность профилю.</strong>
+            <ul>
+              <li>высокая если курс по аналитике данных, SQL, BI системам, бизнес аналитике, финансам, управлению проектами, цифровой экономике</li>
+              <li>средняя если курс по управлению персоналом, маркетингу, экономике в широком смысле</li>
+              <li>низкая если курс по психологии, искусству, спорту и другим темам, не связанным с экономикой и информационными технологиями</li>
+            </ul>
+          </li>
+          <li><strong>Файл.</strong> Загрузите сертификат или скриншот личного кабинета, где видно ваше имя, название курса и статус завершения.</li>
+          <li><strong>Поле «Количество онлайн курсов».</strong> Укажите общее число завершенных сертифицированных онлайн курсов. Если вы прошли 5 курсов с сертификатом, впишите 5.</li>
+        </ul>
+
+        <p><strong>3. Корпоративные программы обучения.</strong></p>
+        <p>Это программы, которые проводят компании или корпоративные университеты для студентов и молодых специалистов.</p>
+        <p>Примеры:</p>
+        <ul>
+          <li>«СберСтудент»</li>
+          <li>треки «ВТБ Академия»</li>
+          <li>школа аналитики Тинькофф</li>
+          <li>школы и интенсивы Яндекса</li>
+          <li>корпоративные программы крупных российских компаний в сфере информационных технологий, финансов, промышленности</li>
+        </ul>
+
+        <p><strong>Что заполнять.</strong></p>
+        <ul>
+          <li><strong>Поле «Название программы».</strong> Примеры:
+            <ul>
+              <li>«СберСтудент Аналитика данных»</li>
+              <li>«Школа аналитики Тинькофф»</li>
+              <li>«Корпоративная школа бизнес анализа Газпром нефть»</li>
+            </ul>
+          </li>
+          <li><strong>Поле «Период обучения».</strong> Пример: «04.2023 06.2023».</li>
+          <li><strong>Результат обучения.</strong> Если вы прошли финальный тест, защитили проект или получили сертификат, выберите уровень результата по той же шкале, что и для других программ.</li>
+          <li><strong>Релевантность профилю.</strong> Как правило, корпоративные программы по аналитике, экономике и информационным технологиям имеют высокую релевантность.</li>
+          <li><strong>Файл.</strong> Загрузите сертификат, письмо о прохождении программы, диплом или другой официальный документ.</li>
+          <li><strong>Поле «Количество корпоративных программ».</strong> Укажите количество завершенных корпоративных программ обучения. Если вы участвовали в 1 школе аналитики и в 1 корпоративном треке банка, всего 2 программы, впишите 2.</li>
+        </ul>
+
+        <p><strong>Что важно не делать в разделе индекса дополнительного образования.</strong></p>
+        <ul>
+          <li>не указывать незавершенные программы, если вы прекратили обучение и не получили документ</li>
+          <li>не включать разовые бесплатные вебинары без итогового контроля и сертификации</li>
+          <li>не считать один и тот же курс несколько раз даже если вы пересдавали экзамен</li>
+        </ul>
+
+               <div class="program-section-title">3. Методика расчета рейтингового балла</div>
+        <p>Итоговый балл И рассчитывается по формуле:</p>
+        <pre>
+И = О·0.22
+  + П·0.22
+  + У·0.14
+  + ПР·0.14
+  + ВКР·0.10
+  + НАУ·0.09
+  + СОР·0.05
+  + ДОП·0.04
+        </pre>
+        <p>Где:</p>
+        <ul>
+          <li>О общий средний балл успеваемости в процентах</li>
+          <li>П профильный средний балл в процентах</li>
+          <li>У индекс учебной устойчивости в процентах</li>
+          <li>ПР индекс практического опыта</li>
+          <li>ВКР балл за выпускную квалификационную работу</li>
+          <li>НАУ индекс научной активности</li>
+          <li>СОР индекс участия в академических соревнованиях</li>
+          <li>ДОП индекс дополнительного образования</li>
+        </ul>
+
+
+        <div class="program-section-title">4. Пример полного расчета</div>
+<p>Допустим, введены данные:</p>
+<ul>
+  <li>О = 4.50 → 90</li>
+  <li>П = 4.70 → 94</li>
+  <li>У = 0.80 → 80</li>
+  <li>ПР = 70</li>
+  <li>ВКР = 95</li>
+  <li>НАУ = 55</li>
+  <li>СОР = 30</li>
+  <li>ДОП = 26.7</li>
+</ul>
+<p>Тогда:</p>
+<pre>
+И = 90·0.22  + 94·0.22  + 80·0.14 + 70·0.14
+  + 95·0.10 + 55·0.09  + 30·0.05 + 26.7·0.04
+И ≈ 78.50
+</pre>
+
+             <div class="program-section-title">Дополнение: перечень подходящих российских мероприятий (примеры)</div>
+
+        <h4>1. Конференции (научные доклады)</h4>
+        <p><strong>Всероссийские:</strong></p>
+        <ul>
+          <li>«Наука будущего – наука молодых»</li>
+          <li>«Российские регионы: взгляд в будущее»</li>
+          <li>«Экономика и управление в XXI веке»</li>
+          <li>Конференция «Ломоносов»</li>
+          <li>«Молодежь и наука»</li>
+        </ul>
+        <p><strong>Региональные:</strong></p>
+        <ul>
+          <li>Поволжская научная конференция студентов и аспирантов</li>
+          <li>Сибирский молодежный экономический форум</li>
+          <li>Уральская научная конференция студентов</li>
+          <li>Балтийский региональный студенческий форум по экономике</li>
+        </ul>
+        <p><strong>Вузовские:</strong></p>
+        <ul>
+          <li>«Дни науки» конкретного университета</li>
+          <li>Университетская конференция «Экономика и управление»</li>
+          <li>Факультетские конференции по ИТ и аналитике</li>
+        </ul>
+
+        <h4>2. Соревнования и олимпиады</h4>
+        <p><strong>Всероссийские студенческие олимпиады:</strong></p>
+        <ul>
+          <li>Всероссийская студенческая олимпиада по экономике</li>
+          <li>Олимпиада «Я профессионал» (направления экономика, анализ данных)</li>
+          <li>Всероссийская олимпиада студентов по математике</li>
+          <li>WorldSkills Russia (компетенции «Бизнес анализ», «Аналитика данных»)</li>
+          <li>Олимпиада по эконометрике и статистике</li>
+        </ul>
+
+        <h4>3. Хакатоны</h4>
+        <ul>
+          <li>«Цифровой прорыв»</li>
+          <li>HackUniversity</li>
+          <li>«СберСтудент»</li>
+          <li>Хакатоны ВТБ, Яндекс, «Лаборатории Касперского»</li>
+          <li>Межвузовские хакатоны по анализу данных и ИТ решениям</li>
+        </ul>
+
+        <h4>4. Научные конкурсы, гранты и премии</h4>
+        <ul>
+          <li>Конкурс молодежных проектов Росмолодежи</li>
+          <li>Программа «Умник» Фонда содействия инновациям</li>
+          <li>Всероссийский конкурс научных работ студентов в области экономики и менеджмента</li>
+          <li>Региональные конкурсы инновационных и бизнес проектов</li>
+          <li>Вузовские конкурсы лучших выпускных и научных работ</li>
+        </ul>
+
+        <h4>5. Патенты, заявки, внедрения</h4>
+        <ul>
+          <li>Патенты РФ на изобретение или полезную модель</li>
+          <li>Свидетельства о регистрации программы ЭВМ или базы данных</li>
+          <li>Заявки в Роспатент на регистрацию ПО</li>
+          <li>Акты внедрения результатов в организациях и вузах</li>
+        </ul>
+
+        <h4>6. Дополнительное образование</h4>
+        <ul>
+          <li>Программы переподготовки по бизнес аналитике, экономике, аналитике данных, ИТ менеджменту в российских вузах.</li>
+          <li>Сертифицированные онлайн курсы на платформах Stepik, СберУниверситет, Универсариум, Политех онлайн, Netology.</li>
+          <li>Корпоративные программы обучения: «СберСтудент», ВТБ Академия, школы Яндекса и Тинькофф.</li>
+        </ul>
+                <div class="блок-верификации">
+          <h3>7. Окончательная верификация</h3>
+          <p>
+            Все указанные достижения будут проверены. Комиссия может запросить сканы работ, сертификатов, дипломов,
+            ссылки на публикации, справки из оргкомитетов, акты внедрения и подтверждения стажа.
+            В случае предоставления ложных данных информация будет исключена из анкеты, а результаты могут быть аннулированы.
+          </p>
+          <p><strong>Важно:</strong> заполняя анкету и загружая документы, вы подтверждаете согласие на их верификацию.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- МЕТОДИКА ОЦЕНИВАНИЯ -->
+  <div id="методика" class="секция">
+    <div class="карточка">
+      <h2>Методика оценивания и расчета рейтингового балла</h2>
+      <div class="список-инструкций">
+        <p>
+          Все данные анкеты переводятся в показатели по шкале от 0 до 100.
+          Итоговый рейтинговый балл абитуриента обозначается буквой И.
+        </p>
+
+        <div class="program-section-title">1. Общая формула итогового рейтинга</div>
+        <p>Итоговый рейтинговый балл рассчитывается по формуле:</p>
+        <pre>
+И = О·0.22
+  + П·0.22
+  + У·0.14
+  + ПР·0.14
+  + ВКР·0.10
+  + НАУ·0.09
+  + СОР·0.05
+  + ДОП·0.04
+        </pre>
+        <p>Где все показатели нормированы в диапазоне от 0 до 100.</p>
+
+        <div class="program-section-title">2. Блоки системы оценки</div>
+        <p>Структура системы оценивания представлена в таблице.</p>
+
+        <!-- Таблица 1 -->
+        <h3>Таблица 1. Блоки системы оценки</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Блок</th>
+              <th>Показатель</th>
+              <th>Обозначение</th>
+              <th>Диапазон после нормирования</th>
+              <th>Вес в И</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Учебные результаты</td>
+              <td>Общий средний балл</td>
+              <td>О</td>
+              <td>от 0 до 100</td>
+              <td>0.22</td>
+            </tr>
+            <tr>
+              <td>Учебные результаты</td>
+              <td>Профильный средний балл</td>
+              <td>П</td>
+              <td>от 0 до 100</td>
+              <td>0.22</td>
+            </tr>
+            <tr>
+              <td>Учебные результаты</td>
+              <td>Индекс учебной устойчивости</td>
+              <td>У</td>
+              <td>от 0 до 100</td>
+              <td>0.14</td>
+            </tr>
+            <tr>
+              <td>Практический опыт</td>
+              <td>Индекс практического опыта</td>
+              <td>ПР</td>
+              <td>от 0 до 100</td>
+              <td>0.14</td>
+            </tr>
+            <tr>
+              <td>Выпускная работа</td>
+              <td>Балл за выпускную квалификационную работу</td>
+              <td>ВКР</td>
+              <td>от 0 до 100</td>
+              <td>0.10</td>
+            </tr>
+            <tr>
+              <td>Научная активность</td>
+              <td>Индекс научной активности</td>
+              <td>НАУ</td>
+              <td>от 0 до 100</td>
+              <td>0.09</td>
+            </tr>
+            <tr>
+              <td>Академические соревнования</td>
+              <td>Индекс участия</td>
+              <td>СОР</td>
+              <td>от 0 до 100</td>
+              <td>0.05</td>
+            </tr>
+            <tr>
+              <td>Дополнительное образование</td>
+              <td>Индекс дополнительного образования</td>
+              <td>ДОП</td>
+              <td>от 0 до 100</td>
+              <td>0.04</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="program-section-title">3. Учебные результаты</div>
+
+        <h3>3.1 Общий средний балл О</h3>
+        <p>
+          В анкете заполняется поле «Средний балл по всем дисциплинам» в диапазоне от 2 до 5.
+        </p>
+        <p>Показатель О рассчитывается так:</p>
+        <pre>
+О = (средний балл по всем дисциплинам / 5) · 100
+        </pre>
+
+        <h3>3.2 Профильный средний балл П</h3>
+        <p>
+          В анкете заполняется поле «Средний балл по профильным дисциплинам» в диапазоне от 2 до 5.
+        </p>
+        <p>
+          К профилю относятся экономические, математические, статистические, ИТ дисциплины и дисциплины аналитического блока.
+        </p>
+        <p>Показатель П рассчитывается так:</p>
+        <pre>
+П = (средний балл по профильным дисциплинам / 5) · 100
+        </pre>
+
+        <p>
+          Наличие красного диплома дает абитуриенту дополнительный бонус в 5 процентных пунктов к каждому из показателей О и П.
+          При этом значения О и П не могут превышать 100.
+          В итоговой формуле рейтингового балла И используются уже скорректированные значения О и П.
+        </p>
+
+        <h3>3.3 Индекс учебной устойчивости У</h3>
+        <p>
+          В анкете заполняется доля дисциплин, закрытых на оценки 4 и 5, значением от 0 до 1.
+        </p>
+        <p>Показатель У рассчитывается так:</p>
+        <pre>
+У = (доля дисциплин с оценками 4 и 5) · 100
+        </pre>
+
+        <div class="program-section-title">4. Выпускная работа и практический опыт</div>
+
+        <h3>4.1 Балл за выпускную квалификационную работу ВКР</h3>
+        <p>
+          Для расчета используется оценка по ведомости и наличие акта внедрения.
+          Шкала приведена в таблице.
+        </p>
+
+        <!-- Таблица 2 -->
+        <h3>Таблица 2. Шкала для ВКР</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Балл ВКР по ведомости</th>
+              <th>Наличие акта внедрения</th>
+              <th>Уровень</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Удовлетворительно</td>
+              <td>Нет акта внедрения</td>
+              <td>1</td>
+            </tr>
+            <tr>
+              <td>Удовлетворительно</td>
+              <td>Есть акт внедрения</td>
+              <td>2</td>
+            </tr>
+            <tr>
+              <td>Хорошо</td>
+              <td>Нет акта внедрения</td>
+              <td>3</td>
+            </tr>
+            <tr>
+              <td>Хорошо</td>
+              <td>Есть акт внедрения</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Отлично</td>
+              <td>Нет акта внедрения</td>
+              <td>4</td>
+            </tr>
+            <tr>
+              <td>Отлично</td>
+              <td>Есть акт внедрения</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>4.2 Индекс практического опыта ПР</h3>
+        <p>
+          В анкете указываются количество месяцев практики и работы, а также признак профильного опыта.
+          Учитываются месяцы стажировок, практик и работы за последние 3 года.
+        </p>
+        <p>Расчет:</p>
+        <pre>
+ПРбаз = (М / 36) · 80
+ПР   = min(ПРбаз + 20 · профильный признак, 100)
+        </pre>
+        <p>Где:</p>
+        <ul>
+          <li>М количество месяцев практики и работы, для расчета используется не более 36 месяцев</li>
+          <li>профильный признак равен 1 при профильном опыте и равен 0 в остальных случаях</li>
+        </ul>
+
+        <div class="program-section-title">5. Индекс научной активности НАУ</div>
+
+        <p>
+          Индекс научной активности основывается на весовом суммарном показателе.
+        </p>
+        <pre>
+НАУсыр = 0.40 · Бпуб
+       + 0.25 · Бконф
+       + 0.20 · Бпр
+       + 0.10 · Бпат
+       + 0.05 · Бнаг
+НАУ    = min(НАУсыр, 100)
+        </pre>
+        <p>Где:</p>
+        <ul>
+          <li>Бпуб суммарный балл за публикации</li>
+          <li>Бконф суммарный балл за участие в конференциях</li>
+          <li>Бпр суммарный балл за проекты и гранты</li>
+          <li>Бпат суммарный балл за патенты, заявки и внедрения</li>
+          <li>Бнаг суммарный балл за награды и признания</li>
+          <li>НАУсыр промежуточное значение индекса до нормирования</li>
+          <li>НАУ итоговый индекс научной активности в диапазоне от 0 до 100</li>
+        </ul>
+
+        <!-- Таблица 3 -->
+        <h3>Таблица 3. Шкала для публикаций</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень публикации</th>
+              <th>Пример</th>
+              <th>Балл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Российское рецензируемое издание уровня ВАК или РИНЦ</td>
+              <td>Статья в журнале уровня ВАК или РИНЦ</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Региональное издание</td>
+              <td>Публикация в журнале вуза или регионального центра</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Внутривузовская публикация</td>
+              <td>Сборник студенческих работ или сборник конференции вуза</td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Коэффициенты участия:</p>
+        <ul>
+          <li>первый автор коэффициент 1.0</li>
+          <li>соавтор коэффициент 0.7</li>
+          <li>более трех авторов коэффициент 0.5</li>
+        </ul>
+
+        <!-- Таблица 4 -->
+        <h3>Таблица 4. Шкала для конференций</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень участия</th>
+              <th>Пример</th>
+              <th>Балл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Всероссийская конференция с докладом</td>
+              <td>Конференция федерального уровня</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Региональная конференция с докладом</td>
+              <td>Конференция областного центра или кафедры</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <td>Вузовская конференция</td>
+              <td>День науки или внутренний форум</td>
+              <td>5</td>
+            </tr>
+            <tr>
+              <td>Участие без доклада</td>
+              <td>Публикация тезисов без выступления</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Таблица 5 -->
+        <h3>Таблица 5. Шкалы для проектов и грантов</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Тип участия</th>
+              <th>Пример</th>
+              <th>Балл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Руководитель исследовательского проекта</td>
+              <td>Грант Минобрнауки, РФФИ, вузовский проект</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Участник команды проекта</td>
+              <td>Научная группа или кейс чемпионат</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Участие в хакатоне</td>
+              <td>Вузовский или корпоративный трек</td>
+              <td>8</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Таблица 6 -->
+        <h3>Таблица 6. Шкала патентов и внедрений</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Тип результата</th>
+              <th>Пример</th>
+              <th>Балл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Зарегистрированный патент РФ</td>
+              <td>Патент на полезную модель или изобретение</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Заявка на патент или свидетельство о регистрации программы</td>
+              <td>Подана в Роспатент, но еще не утверждена</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Внедрение в проект компании или вуза</td>
+              <td>Практическое применение результатов</td>
+              <td>10</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Таблица 7 -->
+        <h3>Таблица 7. Шкала наград и признания</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень</th>
+              <th>Пример</th>
+              <th>Балл</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Всероссийская премия или грант</td>
+              <td>Программа «Умник», программы типа «Приоритет 2030»</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Региональная награда</td>
+              <td>Конкурс научных работ субъекта Российской Федерации</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <td>Вузовская награда</td>
+              <td>Грамота, рейтинг лучших студентов, диплом за проект</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="program-section-title">6. Индекс участия в академических соревнованиях СОР</div>
+
+        <p>
+          Индекс СОР строится на интегральном показателе, включающем три компоненты.
+        </p>
+        <pre>
+СОРсыр = 0.50 · Рез
+      + 0.30 · Уров
+      + 0.20 · Вовл
+СОР   = min(СОРсыр, 100)
+        </pre>
+        <p>Где:</p>
+        <ul>
+          <li>Рез суммарный балл по компоненте результативность</li>
+          <li>Уров суммарный балл по компоненте представленность</li>
+          <li>Вовл суммарный балл по компоненте вовлеченность</li>
+          <li>СОРсыр промежуточное значение индекса</li>
+          <li>СОР итоговый индекс в диапазоне от 0 до 100</li>
+        </ul>
+
+        <p>
+          Компонента результативность определяется по достигнутым результатам в соревнованиях за последние 3 года.
+          Каждое достижение оценивается в баллах в зависимости от результата.
+        </p>
+
+        <!-- Таблица 8 -->
+        <h3>Таблица 8. Шкала результативности участия</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Результат</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Победитель или 1 место</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Призер 2 или 3 место</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Финалист или лауреат</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Участник полуфинала или шорт листа</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <td>Участник без награды</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Если соревнование командное, индивидуальный вклад корректируется коэффициентом участия:
+        </p>
+        <ul>
+          <li>индивидуальное участие коэффициент 1.0</li>
+          <li>команда до 5 человек коэффициент 0.8</li>
+          <li>команда от 6 до 10 человек коэффициент 0.6</li>
+          <li>команда более 10 человек коэффициент 0.4</li>
+        </ul>
+
+        <p>
+          Компонента представленность отражает масштаб и значимость мероприятия.
+        </p>
+
+        <!-- Таблица 9 -->
+        <h3>Таблица 9. Шкала представленности по уровню соревнования</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень соревнования</th>
+              <th>Примеры</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Всероссийский</td>
+              <td>Олимпиада НТИ, «Я профессионал», кейс чемпионаты федеральных вузов</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Региональный</td>
+              <td>Конкурс проектов в субъекте Российской Федерации, отраслевые хакатоны</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Вузовский</td>
+              <td>День науки, вузовский кейс чемпионат</td>
+              <td>10</td>
+            </tr>
+            <tr>
+              <td>Кафедральный или локальный</td>
+              <td>Внутренние мероприятия кафедры</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          Если соревнование имеет международный статус и проводится на территории Российской Федерации без иностранной аккредитации,
+          оно приравнивается к всероссийскому уровню.
+        </p>
+
+        <p>
+          Компонента вовлеченность оценивает активность участия и устойчивость интереса к соревнованиям.
+        </p>
+
+        <!-- Таблица 10 -->
+        <h3>Таблица 10. Шкала для компоненты вовлеченность</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Показатель</th>
+              <th>Условия</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Частота участия</td>
+              <td>
+                5 и более соревнований в год 20 баллов<br />
+                3 или 4 соревнования 15 баллов<br />
+                1 или 2 соревнования 10 баллов
+              </td>
+            </tr>
+            <tr>
+              <td>Роль участия</td>
+              <td>
+                индивидуальное участие плюс 5 баллов<br />
+                командное участие плюс 3 балла
+              </td>
+            </tr>
+            <tr>
+              <td>Поданные заявки, прошедшие отбор</td>
+              <td>за каждую заявку плюс 2 балла, максимум 10 баллов</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>Компонента Вовл рассчитывается как сумма частоты, роли и заявок.</p>
+
+        <div class="program-section-title">7. Индекс дополнительного образования ДОП</div>
+
+        <p>
+          Индекс дополнительного образования отражает вклад программ переподготовки, сертифицированных онлайн курсов
+          и корпоративных программ обучения.
+        </p>
+        <pre>
+ДОПсыр = 0.60 · Упр
+      + 0.25 · Кач
+      + 0.15 · Рел
+ДОП   = min(ДОПсыр, 100)
+        </pre>
+        <p>Где:</p>
+        <ul>
+          <li>Упр уровень и статус программ дополнительного образования</li>
+          <li>Кач качество освоения программ</li>
+          <li>Рел релевантность программ профилю магистратуры</li>
+          <li>ДОПсыр промежуточное значение индекса</li>
+          <li>ДОП итоговый индекс дополнительного образования в диапазоне от 0 до 100</li>
+        </ul>
+
+        <p>
+          Компонента уровень программы включает только российские аккредитованные и сертифицированные программы,
+          подтвержденные документально.
+        </p>
+
+        <!-- Таблица 11 -->
+        <h3>Таблица 11. Шкала для уровня программы</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Тип программы</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Программа профессиональной переподготовки дополнительная квалификация</td>
+              <td>30</td>
+            </tr>
+            <tr>
+              <td>Сертифицированный онлайн курс на российской платформе</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Программа корпоративного обучения</td>
+              <td>15</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Компонента качество освоения оценивается по результатам итоговой аттестации.
+        </p>
+
+        <!-- Таблица 12 -->
+        <h3>Таблица 12. Шкала для качества освоения</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Результат итоговой аттестации</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Оценка отлично или не менее 90 баллов</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Оценка хорошо или от 75 до 89 баллов</td>
+              <td>20</td>
+            </tr>
+            <tr>
+              <td>Оценка удовлетворительно или от 60 до 74 баллов</td>
+              <td>15</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p>
+          Компонента релевантность отражает соответствие программы направлению «Экономика ИТ и бизнес анализ».
+        </p>
+
+        <!-- Таблица 13 -->
+        <h3>Таблица 13. Шкала для релевантности</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Уровень соответствия</th>
+              <th>Примеры тематик</th>
+              <th>Баллы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Высокая релевантность</td>
+              <td>Бизнес анализ, аналитика данных, SQL, финансы, управление проектами, цифровая экономика</td>
+              <td>25</td>
+            </tr>
+            <tr>
+              <td>Средняя релевантность</td>
+              <td>Управление персоналом, экономическое моделирование, статистика, правовые основы бизнеса</td>
+              <td>15</td>
+            </tr>
+            <tr>
+              <td>Низкая релевантность</td>
+              <td>Общеразвивающие и гуманитарные программы</td>
+              <td>5</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+</div> <!-- конец .приложение -->
+
+<div id="важноПлашка" class="важно-плашка">
+  <strong>Важно</strong>: заполняя анкету и загружая документы, вы подтверждаете согласие на их верификацию.
+</div>
+
+<footer class="подвал">
+  <div class="подвал-центр">
+    <div class="подвал-строка">Институт промышленного менеджмента, экономики и торговли</div>
+    <div class="подвал-строка">+7 921 900 55 42 — приемная комиссия ИПМЭиТ</div>
+    <div class="подвал-строка">
+      <a href="mailto:office@imet.spbstu.ru">office@imet.spbstu.ru</a>
+    </div>
+    <div class="подвал-строка">
+      <a href="mailto:abit.imet@spbstu.ru">abit.imet@spbstu.ru</a> — почта приемной комиссии ИПМЭиТ
+    </div>
+  </div>
+</footer>
+<div id="modalConsent" class="модал-overlay">
+  <div class="модал-окно">
+    <h2>Согласие на обработку персональных данных</h2>
+    <p>
+      Заполняя анкету и отправляя данные, вы подтверждаете, что ознакомлены с правилами
+      обработки персональных данных и даете согласие на их обработку для целей
+      проведения конкурсного отбора в корпоративные магистратуры.
+    </p>
+    <p>
+      При отсутствии согласия анкета не будет отправлена и не будет добавлена в рейтинг.
+    </p>
+    <div class="модал-кнопки">
+      <button id="btnConsentNo" type="button" class="кнопка-вторичная">
+        Не согласен или не согласна
+      </button>
+      <button id="btnConsentYes" type="button" class="кнопка-основная">
+        Согласен или согласна
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+
+let состояниеСогласия = false;
+let ожидаемоеДействие = null;
+
+function показатьМодалСогласия(действие) {
+  ожидаемоеДействие = действие;
+  const modal = document.getElementById("modalConsent");
+  if (modal) {
+    modal.classList.add("модал-показать");
+  }
+}
+
+function скрытьМодалСогласия() {
+  const modal = document.getElementById("modalConsent");
+  if (modal) {
+    modal.classList.remove("модал-показать");
+  }
+  ожидаемоеДействие = null;
+}
+const абитуриенты = [];
+
+/* ----------------- ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ ----------------- */
+
+function переключитьВкладку(sectionId) {
+  const tabs = document.querySelectorAll(".вкладка");
+  const sections = document.querySelectorAll(".секция");
+
+  tabs.forEach((tab) => {
+    const target = tab.getAttribute("data-section");
+    tab.classList.toggle("вкладка-активная", target === sectionId);
+  });
+
+  sections.forEach((section) => {
+    section.classList.toggle("секция-активная", section.id === sectionId);
+  });
+
+  обновитьВидимостьВажноПлашки();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
+function переключитьСлабовидящих() {
+  document.body.classList.toggle("режим-слабовидящих");
+}
+
+function инициализироватьКоллапсы() {
+  const buttons = document.querySelectorAll("[data-collapse-target]");
+  buttons.forEach((button) => {
+    const targetId = button.getAttribute("data-collapse-target");
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    button.addEventListener("click", () => {
+      const скрыто = target.classList.toggle("коллапс-скрыто");
+      button.textContent = скрыто ? "Развернуть раздел" : "Свернуть раздел";
+    });
+  });
+}
+
+function инициализироватьДетализированныеКоличество() {
+  const rows = document.querySelectorAll(".строка-количество");
+
+  rows.forEach((row) => {
+    const numberInput = row.querySelector("input[type='number']");
+    if (!numberInput) return;
+
+    const firstCol = row.querySelector("div");
+    if (!firstCol) return;
+
+    if (firstCol.dataset.detailsInitialized === "1") {
+      const event = new Event("input", { bubbles: true });
+      numberInput.dispatchEvent(event);
+      return;
+    }
+
+    const originalTextInputs = firstCol.querySelectorAll("input[type='text']");
+    if (!originalTextInputs.length) {
+      firstCol.dataset.detailsInitialized = "1";
+      return;
+    }
+
+    const placeholders = Array.from(originalTextInputs).map(
+      (el) => el.placeholder || ""
+    );
+
+    originalTextInputs.forEach((el) => el.remove());
+
+    const container = document.createElement("div");
+    container.className = "детали-список";
+    firstCol.appendChild(container);
+
+    const перерисовать = () => {
+      const count = parseInt(numberInput.value, 10);
+      const n = Number.isFinite(count) && count > 0 ? count : 0;
+
+      container.innerHTML = "";
+      for (let i = 0; i < n; i += 1) {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "детали-строка";
+
+        placeholders.forEach((ph) => {
+          const field = document.createElement("input");
+          field.type = "text";
+          field.placeholder = ph;
+          field.className = "детали-строка-поле";
+          rowDiv.appendChild(field);
+        });
+
+        container.appendChild(rowDiv);
+      }
+    };
+
+    numberInput.addEventListener("input", перерисовать);
+    numberInput.addEventListener("change", перерисовать);
+
+    перерисовать();
+    firstCol.dataset.detailsInitialized = "1";
+  });
+}
+function инициализироватьОпытПрофиль() {
+  const countInput = document.getElementById("количествоОпытПрофиль");
+  const container = document.getElementById("контейнерОпытПрофиль");
+  if (!countInput || !container) return;
+
+  function перерисоватьОпыт() {
+    const raw = String(countInput.value || "").replace(",", ".");
+    const count = parseInt(raw, 10);
+    const n = Number.isFinite(count) && count > 0 ? count : 0;
+
+    container.innerHTML = "";
+
+    for (let i = 0; i < n; i += 1) {
+      const row = document.createElement("div");
+      row.className = "детали-строка";
+
+      const select = document.createElement("select");
+      select.name = `profileExperienceType_${i}`;
+      select.innerHTML = `
+        <option value="">Тип опыта</option>
+        <option value="practice">Практика</option>
+        <option value="internship">Стажировка</option>
+        <option value="job">Работа</option>
+      `;
+
+      const orgInput = document.createElement("input");
+      orgInput.type = "text";
+      orgInput.name = `profileExperienceOrganization_${i}`;
+      orgInput.placeholder = "Название организации";
+
+      const roleInput = document.createElement("input");
+      roleInput.type = "text";
+      roleInput.name = `profileExperienceRole_${i}`;
+      roleInput.placeholder = "Должность или функциональные обязанности";
+
+      const periodInput = document.createElement("input");
+      periodInput.type = "text";
+      periodInput.name = `profileExperiencePeriod_${i}`;
+      periodInput.placeholder = "Период (мм.гггг мм.гггг)";
+
+      row.appendChild(select);
+      row.appendChild(orgInput);
+      row.appendChild(roleInput);
+      row.appendChild(periodInput);
+
+      container.appendChild(row);
+    }
+  }
+
+  countInput.addEventListener("input", перерисоватьОпыт);
+  countInput.addEventListener("change", перерисоватьОпыт);
+
+  перерисоватьОпыт();
+}
+
+function обновитьВидимостьВажноПлашки() {
+  const bar = document.getElementById("важноПлашка");
+  if (!bar) return;
+
+  const activeSection = document.querySelector(".секция.секция-активная");
+  const id = activeSection ? activeSection.id : "";
+
+  const показывать = id === "анкета" || id === "инструкции";
+  bar.style.display = показывать ? "block" : "none";
+}
+
+function применитьЯзык(lang) {
+  document.documentElement.lang = lang;
+}
+
+/* ----------------- РЕЙТИНГ И ДАШБОРД (УПРОЩЕННО) ----------------- */
+
+function прочитатьЧисло(id) {
+  const el = document.getElementById(id);
+  if (!el) return 0;
+  const raw = String(el.value || "").replace(",", ".");
+  const v = parseFloat(raw);
+  return Number.isFinite(v) ? v : 0;
+}
+
+function прочитатьФлаг(id) {
+  const el = document.getElementById(id);
+  return !!(el && el.checked);
+}
+
+// коэффициент за формат участия (индивидуально / команда)
+function коэффициентКоманды(select) {
+  if (!select) return 1;
+  const text = select.value || select.options[select.selectedIndex]?.text || "";
+  const match = text.match(/×\s*([0-9.]+)/);
+  if (!match) return 1;
+  const v = parseFloat(match[1]);
+  return Number.isFinite(v) ? v : 1;
+}
+
+// поиск селекта с форматом участия по полю "количество"
+function найтиСелектФормата(idИнпутаКоличество) {
+  const input = document.getElementById(idИнпутаКоличество);
+  if (!input) return null;
+  const row = input.closest(".строка-количество");
+  if (!row) return null;
+  return row.querySelector("select");
+}
+
+// балл за ВКР с учетом акта внедрения
+function расчетВкр() {
+  const select = document.getElementById("полеОценкаВкр");
+  const внедрение = прочитатьФлаг("флажокВнедрение");
+  const grade = select ? select.value : "";
+
+  let base;
+
+  if (grade === "Отлично") base = 95;
+  else if (grade === "Хорошо") base = 85;
+  else if (grade === "Удовлетворительно") base = 75;
+  else base = 70;
+
+  if (внедрение) {
+    // при внедрении повышаем балл, но не выше 100
+    if (grade === "Отлично") base = 100;
+    else base = base + 5;
+  }
+
+  return Math.min(base, 100);
+}
+// индекс практического опыта по методике
+function расчетПрактики() {
+  const months = прочитатьЧисло("полеМесяцыПрактики");
+  const capped = Math.max(0, Math.min(36, months));
+
+  const PRбаз = (capped / 36) * 80;
+
+  const countProfile = прочитатьЧисло("количествоОпытПрофиль");
+  const профильныйПризнак = countProfile > 0 ? 1 : 0;
+
+  const PR = PRбаз + 20 * профильныйПризнак;
+
+  return Math.min(PR, 100);
+}
+// универсальный блок "количество * базовый балл * коэффициент команды"
+function расчетБлокаСФорматом(idКоличество, базовыйБалл) {
+  const count = прочитатьЧисло(idКоличество);
+  if (!count) return 0;
+  const select = найтиСелектФормата(idКоличество);
+  const k = коэффициентКоманды(select);
+  return count * базовыйБалл * k;
+}
+
+// индекс научной активности по методике
+function расчетНаучногоИндекса() {
+  // публикации
+  const Bpub =
+    расчетБлокаСФорматом("количествоПубликацииВак", 25) +
+    расчетБлокаСФорматом("количествоПубликацииРегион", 15) +
+    расчетБлокаСФорматом("количествоПубликацииВуз", 8);
+
+  // конференции
+  const Bconf =
+    расчетБлокаСФорматом("количествоКонфВсерос", 20) +
+    расчетБлокаСФорматом("количествоКонфРегион", 10) +
+    расчетБлокаСФорматом("количествоКонфВуз", 5);
+
+  // проекты и гранты
+  const Bpr =
+    прочитатьЧисло("количествоПроектРуководитель") * 25 +
+    прочитатьЧисло("количествоПроектУчастник") * 15 +
+    прочитатьЧисло("количествоПроектХакатон") * 8;
+
+  // патенты и внедрения
+  const Bpat =
+    прочитатьЧисло("количествоПатент") * 25 +
+    прочитатьЧисло("количествоЗаявкаПатент") * 15 +
+    прочитатьЧисло("количествоВнедрениеРезультата") * 10;
+
+  // награды
+  const Bnag =
+    прочитатьЧисло("количествоНаградаВсерос") * 20 +
+    прочитатьЧисло("количествоНаградаРегион") * 10 +
+    прочитатьЧисло("количествоНаградаВуз") * 5;
+
+  const raw =
+    0.40 * Bpub +
+    0.25 * Bconf +
+    0.20 * Bpr +
+    0.10 * Bpat +
+    0.05 * Bnag;
+
+  return Math.min(raw, 100);
+}
+// индекс участия в академических соревнованиях по методике
+function расчетИндексаСоревнований() {
+  // Рез результативность
+  const Rez =
+    расчетБлокаСФорматом("количествоПобед", 25) +
+    расчетБлокаСФорматом("количествоПризов", 20) +
+    расчетБлокаСФорматом("количествоФиналов", 15) +
+    расчетБлокаСФорматом("количествоПолуфиналов", 10) +
+    расчетБлокаСФорматом("количествоУчастийБезНаград", 5);
+
+  // Уров представленность по уровням соревнований
+  const Urov =
+    прочитатьЧисло("количествоСоревнованийВсерос") * 25 +
+    прочитатьЧисло("количествоСоревнованийРегион") * 15 +
+    прочитатьЧисло("количествоСоревнованийВуз") * 10 +
+    прочитатьЧисло("количествоСоревнованийКафедра") * 5;
+
+  // Вовл вовлеченность по таблице 10
+  const totalEvents =
+    прочитатьЧисло("количествоПобед") +
+    прочитатьЧисло("количествоПризов") +
+    прочитатьЧисло("количествоФиналов") +
+    прочитатьЧисло("количествоПолуфиналов") +
+    прочитатьЧисло("количествоУчастийБезНаград");
+
+  let freqScore = 0;
+  if (totalEvents >= 5) freqScore = 20;
+  else if (totalEvents >= 3) freqScore = 15;
+  else if (totalEvents >= 1) freqScore = 10;
+
+  const selects = [
+    "количествоПобед",
+    "количествоПризов",
+    "количествоФиналов",
+    "количествоПолуфиналов",
+    "количествоУчастийБезНаград",
+  ]
+    .map(найтиСелектФормата)
+    .filter((s) => s);
+
+  const hasIndividual = selects.some((s) => {
+    const text = s.value || s.options[s.selectedIndex]?.text || "";
+    return text.includes("Индивиду");
+  });
+  const hasAny = selects.length > 0;
+
+  let roleScore = 0;
+  if (hasIndividual) roleScore = 5;
+  else if (hasAny) roleScore = 3;
+
+  const applicationsScore = 0; // отдельного поля для заявок нет
+
+  const Vovl = freqScore + roleScore + applicationsScore;
+
+  const raw = 0.50 * Rez + 0.30 * Urov + 0.20 * Vovl;
+
+  return Math.min(raw, 100);
+}
+// индекс дополнительного образования по методике
+function расчетИндексаДопОбразования() {
+  let Upr = 0;
+  let Kach = 0;
+  let Rel = 0;
+
+  function обработатьБлок(idКоличество, baseUpr) {
+    const count = прочитатьЧисло(idКоличество);
+    if (!count) return;
+
+    const input = document.getElementById(idКоличество);
+    if (!input) return;
+    const row = input.closest(".строка-количество");
+    if (!row) return;
+
+    const selects = row.querySelectorAll("select");
+    if (selects.length < 2) return;
+
+    const resultText =
+      selects[0].value ||
+      selects[0].options[selects[0].selectedIndex]?.text ||
+      "";
+    const relText =
+      selects[1].value ||
+      selects[1].options[selects[1].selectedIndex]?.text ||
+      "";
+
+    let kachPer = 0;
+    if (resultText.includes("Отлично") || resultText.includes("90")) kachPer = 25;
+    else if (resultText.includes("Хорошо") || resultText.includes("75")) kachPer = 20;
+    else if (resultText.includes("Удовлетворительно") || resultText.includes("60")) kachPer = 15;
+    else if (resultText.includes("Успешно")) kachPer = 20;
+
+    let relPer = 0;
+    if (relText.includes("Высокая")) relPer = 25;
+    else if (relText.includes("Средняя")) relPer = 15;
+    else if (relText.includes("Низкая")) relPer = 5;
+
+    Upr += count * baseUpr;
+    Kach += count * kachPer;
+    Rel += count * relPer;
+  }
+
+  // Уровень программы по таблице 11
+  обработатьБлок("количествоПереподготовка", 30);
+  обработатьБлок("количествоОнлайнКурсы", 20);
+  обработатьБлок("количествоКорпПрограмма", 15);
+
+  const raw = 0.60 * Upr + 0.25 * Kach + 0.15 * Rel;
+
+  return Math.min(raw, 100);
+}
+// новая версия добавитьАбитуриента с расчетами
+function добавитьАбитуриента() {
+  const новыйId = `A${String(абитуриенты.length + 1).padStart(3, "0")}`;
+
+  const gpa = прочитатьЧисло("полеСреднийБал");
+  const profileGpa = прочитатьЧисло("полеСреднийБалПрофиль");
+  const uRaw = прочитатьЧисло("полеИндексУстойчивости");
+  const hasRedDiploma = прочитатьФлаг("флажокКрасныйДиплом");
+
+  const O = Math.max(0, Math.min(100, gpa * 20));
+  const P = Math.max(0, Math.min(100, profileGpa * 20));
+  const U = Math.max(0, Math.min(100, uRaw * 100));
+  const PR = расчетПрактики();
+  const VKR = расчетВкр();
+  const NAU = расчетНаучногоИндекса();
+  const SOR = расчетИндексаСоревнований();
+  const DOP = расчетИндексаДопОбразования();
+
+  const redBonus = hasRedDiploma ? 5 : 0;  // вот это строка с бонусом
+
+  const total =
+    O * 0.22 +
+    P * 0.22 +
+    U * 0.14 +
+    PR * 0.14 +
+    VKR * 0.10 +
+    NAU * 0.09 +
+    SOR * 0.05 +
+    DOP * 0.04 +
+    redBonus;      // учитываем бонус здесь
+
+  const абитуриент = {
+    id: новыйId,
+    hasRedDiploma,
+    gpa: gpa || 0,
+    profileGpa: profileGpa || 0,
+    uui: U,
+    practice: PR,
+    vkr: VKR,
+    rai: NAU,
+    asi: SOR,
+    sei: DOP,
+    totalScore: total,
+  };
+
+   абитуриенты.push(абитуриент);
+
+  // обновление карточки "Краткий результат"
+  const индикаторId = document.getElementById("индикаторИдентификатор");
+  const текстId = document.getElementById("сообщениеОбИдентификаторе");
+
+  if (индикаторId) {
+    индикаторId.textContent = новыйId;
+    индикаторId.classList.remove("слабый");
+  }
+  if (текстId) {
+    текстId.textContent = `Анкета сохранена. Ваш идентификатор ${новыйId}.`;
+  }
+
+  const индРаи = document.getElementById("индикаторРаи");
+  const индАси = document.getElementById("индикаторАси");
+  const индСеи = document.getElementById("индикаторСеи");
+  const индИтог = document.getElementById("индикаторИтог");
+
+  if (индРаи) индРаи.textContent = NAU.toFixed(1);
+  if (индАси) индАси.textContent = SOR.toFixed(1);
+  if (индСеи) индСеи.textContent = DOP.toFixed(1);
+  if (индИтог) индИтог.textContent = total.toFixed(1);
+
+  перерисоватьТаблицуРейтинга();
+  обновитьДашборд();
+  заполнитьВыборДляСравнения();
+}
+
+function очиститьАнкету() {
+  const formSection = document.getElementById("анкета");
+  if (!formSection) return;
+
+  const inputs = formSection.querySelectorAll("input, select, textarea");
+  inputs.forEach((el) => {
+    if (el.type === "checkbox" || el.type === "radio") {
+      el.checked = false;
+    } else if (el.type === "file") {
+      el.value = "";
+    } else {
+      el.value = "";
+    }
+  });
+
+   const numberInputs = formSection.querySelectorAll(
+    ".строка-количество input[type='number']"
+  );
+  numberInputs.forEach((input) => {
+    input.value = "";
+    const event = new Event("input", { bubbles: true });
+    input.dispatchEvent(event);
+  });
+
+  // очистка блока опыта по профилю
+  const countProfile = document.getElementById("количествоОпытПрофиль");
+  const containerProfile = document.getElementById("контейнерОпытПрофиль");
+  if (countProfile) {
+    countProfile.value = "";
+    const event = new Event("input", { bubbles: true });
+    countProfile.dispatchEvent(event);
+  }
+  if (containerProfile) {
+    containerProfile.innerHTML = "";
+  }
+}
+
+function получитьОтфильтрованныхАбитуриентов() {
+  const фильтр = document.getElementById("фильтрРейтинг");
+  const значение = фильтр ? фильтр.value : "all";
+
+  let список = [...абитуриенты];
+
+  if (значение === "red") {
+    список = список.filter((a) => a.hasRedDiploma);
+  } else if (значение === "total80") {
+    список = список.filter((a) => a.totalScore >= 80);
+  } else if (значение === "highResearch") {
+    список = список.filter((a) => a.rai >= 40);
+  }
+
+  список.sort((a, b) => b.totalScore - a.totalScore);
+  return список;
+}
+
+function перерисоватьТаблицуРейтинга() {
+  const tbody = document.querySelector("#таблицаРейтинга tbody");
+  if (!tbody) return;
+
+  const список = получитьОтфильтрованныхАбитуриентов();
+
+  tbody.innerHTML = "";
+  список.forEach((a, index) => {
+    const tr = document.createElement("tr");
+    const гпа = Number.isFinite(a.gpa) ? a.gpa.toFixed(2) : "0.00";
+    const проф = Number.isFinite(a.profileGpa) ? a.profileGpa.toFixed(2) : "0.00";
+
+    tr.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${a.id}</td>
+      <td>${a.hasRedDiploma ? "есть" : "нет"}</td>
+      <td>${гпа}</td>
+      <td>${проф}</td>
+      <td>${a.uui.toFixed(1)}</td>
+      <td>${a.practice.toFixed(1)}</td>
+      <td>${a.vkr.toFixed(1)}</td>
+      <td>${a.rai.toFixed(1)}</td>
+      <td>${a.asi.toFixed(1)}</td>
+      <td>${a.sei.toFixed(1)}</td>
+      <td>${a.totalScore.toFixed(1)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function обновитьДашборд() {
+  const фильтр = document.getElementById("фильтрДашборд");
+  const значение = фильтр ? фильтр.value : "all";
+
+  let список = [...абитуриенты];
+
+  if (значение === "red") {
+    список = список.filter((a) => a.hasRedDiploma);
+  } else if (значение === "total80") {
+    список = список.filter((a) => a.totalScore >= 80);
+  } else if (значение === "highResearch") {
+    список = список.filter((a) => a.rai >= 40);
+  }
+
+  const count = список.length;
+
+  const sumTotal = список.reduce((acc, a) => acc + a.totalScore, 0);
+  const sumGpa = список.reduce((acc, a) => acc + a.gpa, 0);
+  const sumRai = список.reduce((acc, a) => acc + a.rai, 0);
+
+  const avgTotal = count > 0 ? sumTotal / count : 0;
+  const avgGpa = count > 0 ? sumGpa / count : 0;
+  const avgRai = count > 0 ? sumRai / count : 0;
+
+  const elCount = document.getElementById("дашКоличество");
+  const elAvgTotal = document.getElementById("дашСреднийИтог");
+  const elAvgGpa = document.getElementById("дашСреднийГпа");
+  const elAvgRai = document.getElementById("дашСреднийРаи");
+
+  if (elCount) elCount.textContent = String(count);
+  if (elAvgTotal) elAvgTotal.textContent = avgTotal.toFixed(1);
+  if (elAvgGpa) elAvgGpa.textContent = avgGpa.toFixed(2);
+  if (elAvgRai) elAvgRai.textContent = avgRai.toFixed(1);
+
+  let bucket040 = 0;
+  let bucket4060 = 0;
+  let bucket6080 = 0;
+  let bucket80100 = 0;
+
+  список.forEach((a) => {
+    const v = a.totalScore;
+    if (v < 40) bucket040 += 1;
+    else if (v < 60) bucket4060 += 1;
+    else if (v < 80) bucket6080 += 1;
+    else bucket80100 += 1;
+  });
+
+  const updateBucket = (barId, labelId, value) => {
+    const bar = document.getElementById(barId);
+    const label = document.getElementById(labelId);
+    const width = count > 0 ? Math.round((value / count) * 100) : 0;
+
+    if (bar) bar.style.width = `${width}%`;
+    if (label) label.textContent = `${value} абитуриентов`;
+  };
+
+  updateBucket("полоса040", "подпись040", bucket040);
+  updateBucket("полоса4060", "подпись4060", bucket4060);
+  updateBucket("полоса6080", "подпись6080", bucket6080);
+  updateBucket("полоса80100", "подпись80100", bucket80100);
+
+  const avgAsi =
+    count > 0 ? список.reduce((acc, a) => acc + a.asi, 0) / count : 0;
+  const avgSei =
+    count > 0 ? список.reduce((acc, a) => acc + a.sei, 0) / count : 0;
+
+  const setIndexBar = (id, value) => {
+    const bar = document.getElementById(id);
+    if (!bar) return;
+    const width = Math.max(0, Math.min(100, value));
+    bar.style.width = `${width}%`;
+  };
+
+  setIndexBar("полосаРаи", avgRai);
+  setIndexBar("полосаАси", avgAsi);
+  setIndexBar("полосаСеи", avgSei);
+}
+
+/* ----------------- СРАВНЕНИЕ ----------------- */
+
+function заполнитьВыборДляСравнения() {
+  const select1 = document.getElementById("выборСравнение1");
+  const select2 = document.getElementById("выборСравнение2");
+  if (!select1 || !select2) return;
+
+  const makeOptions = () => {
+    const options = ['<option value="">Не выбрано</option>'];
+    абитуриенты.forEach((a) => {
+      options.push(`<option value="${a.id}">${a.id}</option>`);
+    });
+    return options.join("");
+  };
+
+  const html = makeOptions();
+  select1.innerHTML = html;
+  select2.innerHTML = html;
+}
+
+function обновитьСравнение() {
+  const select1 = document.getElementById("выборСравнение1");
+  const select2 = document.getElementById("выборСравнение2");
+  const container = document.getElementById("контейнерСравнение");
+  if (!select1 || !select2 || !container) return;
+
+  const id1 = select1.value;
+  const id2 = select2.value;
+
+  const a1 = абитуриенты.find((a) => a.id === id1);
+  const a2 = абитуриенты.find((a) => a.id === id2);
+
+  if (!a1 || !a2) {
+    container.innerHTML = "<p>Выберите двух абитуриентов для сравнения.</p>";
+    ["барИтог1","барИтог2","барРаи1","барРаи2","барАси1","барАси2","барСеи1","барСеи2"].forEach((id) => {
+      const bar = document.getElementById(id);
+      if (bar) bar.style.width = "0%";
+    });
+    return;
+  }
+
+  container.innerHTML = `
+    <div class="сравнение-строка">
+      <div class="сравнение-колонка">
+        <h4>Абитуриент ${a1.id}</h4>
+        <p>Итоговый балл: ${a1.totalScore.toFixed(1)}</p>
+        <p>Научная активность: ${a1.rai.toFixed(1)}</p>
+        <p>Соревнования: ${a1.asi.toFixed(1)}</p>
+        <p>Доп образование: ${a1.sei.toFixed(1)}</p>
+      </div>
+      <div class="сравнение-колонка">
+        <h4>Абитуриент ${a2.id}</h4>
+        <p>Итоговый балл: ${a2.totalScore.toFixed(1)}</p>
+        <p>Научная активность: ${a2.rai.toFixed(1)}</p>
+        <p>Соревнования: ${a2.asi.toFixed(1)}</p>
+        <p>Доп образование: ${a2.sei.toFixed(1)}</p>
+      </div>
+    </div>
+  `;
+
+  const maxTotal = Math.max(a1.totalScore, a2.totalScore, 1);
+  const maxRai = Math.max(a1.rai, a2.rai, 1);
+  const maxAsi = Math.max(a1.asi, a2.asi, 1);
+  const maxSei = Math.max(a1.sei, a2.sei, 1);
+
+  const setBar = (id, value, max) => {
+    const bar = document.getElementById(id);
+    if (!bar) return;
+    const width = Math.round((value / max) * 100);
+    bar.style.width = `${width}%`;
+  };
+
+  setBar("барИтог1", a1.totalScore, maxTotal);
+  setBar("барИтог2", a2.totalScore, maxTotal);
+  setBar("барРаи1", a1.rai, maxRai);
+  setBar("барРаи2", a2.rai, maxRai);
+  setBar("барАси1", a1.asi, maxAsi);
+  setBar("барАси2", a2.asi, maxAsi);
+  setBar("барСеи1", a1.sei, maxSei);
+  setBar("барСеи2", a2.sei, maxSei);
+}
+
+/* ----------------- ИНИЦИАЛИЗАЦИЯ СТРАНИЦЫ ----------------- */
+
+document.addEventListener("DOMContentLoaded", () => {
+  // вкладки
+  document.querySelectorAll(".вкладка").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const sectionId = tab.getAttribute("data-section");
+      if (sectionId) {
+        переключитьВкладку(sectionId);
+      }
+    });
+  });
+
+  // обработчики кнопок согласия
+  const btnConsentYes = document.getElementById("btnConsentYes");
+  const btnConsentNo = document.getElementById("btnConsentNo");
+
+  if (btnConsentYes) {
+    btnConsentYes.addEventListener("click", () => {
+      состояниеСогласия = true;
+      const действие = ожидаемоеДействие;
+      скрытьМодалСогласия();
+
+      if (действие === "openForm") {
+        переключитьВкладку("анкета");
+        const formSection = document.getElementById("анкета");
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else if (действие === "submitForm") {
+        добавитьАбитуриента();
+      }
+    });
+  }
+
+  if (btnConsentNo) {
+    btnConsentNo.addEventListener("click", () => {
+      состояниеСогласия = false;
+      скрытьМодалСогласия();
+    });
+  }
+
+  // версия для слабовидящих
+  const btnLow = document.getElementById("кнопкаСлабовидящие");
+  if (btnLow) {
+    btnLow.addEventListener("click", переключитьСлабовидящих);
+  }
+
+  // кнопка перехода к инструкциям из начала анкеты
+  const btnOpenInstructions = document.getElementById("btnOpenInstructions");
+  if (btnOpenInstructions) {
+    btnOpenInstructions.addEventListener("click", () => {
+      переключитьВкладку("инструкции");
+      const instructionsSection = document.getElementById("инструкции");
+      if (instructionsSection) {
+        instructionsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  // кнопка "О программе"
+  const programCard = document.getElementById("programCard");
+  const btnProgram = document.getElementById("btnProgram");
+  if (programCard && btnProgram) {
+    const textShow = "Узнать о программе";
+    const textHide = "Скрыть информацию о программе";
+
+    programCard.style.display = "none";
+    btnProgram.textContent = textShow;
+
+    btnProgram.addEventListener("click", () => {
+      const visible = programCard.style.display !== "none";
+      if (visible) {
+        programCard.style.display = "none";
+        btnProgram.textContent = textShow;
+      } else {
+        programCard.style.display = "block";
+        btnProgram.textContent = textHide;
+        programCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  }
+
+  // кнопка "Подать заявление" с проверкой согласия
+  const btnApply = document.getElementById("btnApply");
+  if (btnApply) {
+    btnApply.addEventListener("click", () => {
+      if (состояниеСогласия) {
+        переключитьВкладку("анкета");
+        const formSection = document.getElementById("анкета");
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else {
+        показатьМодалСогласия("openForm");
+      }
+    });
+  }
+
+  // коллапсы
+  инициализироватьКоллапсы();
+
+  // красная рамка у всех полей файлов подтверждения
+  document
+    .querySelectorAll(".файлы-подтверждения input[type='file']")
+    .forEach((input) => {
+      input.style.border = "1px solid #f08c8c";
+      input.style.backgroundColor = "#fff5f5";
+      input.style.padding = "3px";
+    });
+
+  // фильтры
+  const фильтрРейтинг = document.getElementById("фильтрРейтинг");
+  if (фильтрРейтинг) {
+    фильтрРейтинг.addEventListener("change", перерисоватьТаблицуРейтинга);
+  }
+
+  const фильтрДашборд = document.getElementById("фильтрДашборд");
+  if (фильтрДашборд) {
+    фильтрДашборд.addEventListener("change", обновитьДашборд);
+  }
+
+  // сравнение
+  const select1 = document.getElementById("выборСравнение1");
+  const select2 = document.getElementById("выборСравнение2");
+  if (select1) {
+    select1.addEventListener("change", обновитьСравнение);
+  }
+  if (select2) {
+    select2.addEventListener("change", обновитьСравнение);
+  }
+
+  // кнопки сохранить и очистить
+  const btnSave = document.getElementById("btnSaveForm");
+  if (btnSave) {
+    btnSave.addEventListener("click", () => {
+      if (состояниеСогласия) {
+        добавитьАбитуриента();
+      } else {
+        показатьМодалСогласия("submitForm");
+      }
+    });
+  }
+
+  const btnClear = document.getElementById("btnClearForm");
+  if (btnClear) {
+    btnClear.addEventListener("click", очиститьАнкету);
+  }
+
+  // динамические поля по количеству
+  инициализироватьДетализированныеКоличество();
+  инициализироватьОпытПрофиль();
+
+  // стартовые расчеты
+  перерисоватьТаблицуРейтинга();
+  обновитьДашборд();
+  заполнитьВыборДляСравнения();
+
+  // плашка "Важно"
+  обновитьВидимостьВажноПлашки();
+
+  // язык и стартовая вкладка
+  применитьЯзык("ru");
+  переключитьВкладку("анкета");
+});
+
+</script>
+</body>
+</html>
